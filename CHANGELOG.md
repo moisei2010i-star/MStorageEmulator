@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0
+## 0.5.0-alpha
 
 - Renamed the application and its build targets to MStorageEmulator. The previous 0.5 project formats and settings namespace remain compatible.
 - Added an English interface and an in-app English/Russian selector shared by the HDD and SSD workspaces.

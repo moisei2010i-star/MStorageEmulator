@@ -45,6 +45,5 @@ __pycache__/
 /dist/
 /build-*/
 
-# Detailed local documentation and screenshots deferred until after Alpha
-/README.ru.md
+# Local screenshot candidates
 /docs/screenshots/

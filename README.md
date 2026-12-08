@@ -1,5 +1,7 @@
 # MStorageEmulator
 
+[Русский](README.ru.md)
+
 **v0.5.0-alpha** · **MOISEI** · Linux x86_64
 
 MStorageEmulator models virtual HDD and NAND SSD devices on Linux. It persists
