@@ -7,8 +7,8 @@ Open an issue for reproducible bugs, feature proposals, and corrections to a dri
 - Keep the patch focused. Describe the affected mode, configuration and observed behavior.
 - Preserve the ability to open existing 0.5 projects. Explain any proposed on-disk migration or change to NBD behavior.
 - For new presets, cite a manufacturer product page or datasheet. Identify which values come from the source and which are modeling assumptions.
-- Update both interface languages for visible text and both READMEs when changing setup or usage.
-- Run `cargo test --locked` and the relevant non-privileged checks from the README. Use fresh temporary virtual images for reproduction.
+- Update both interface languages for visible text and both language sections of the README when changing setup or usage.
+- Run `cargo test --locked` and the relevant non-privileged checks in [Test environment and compatibility](docs/TESTING.md). Use fresh temporary virtual images for reproduction.
 
 ## Submit a report or patch
 

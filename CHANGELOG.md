@@ -1,5 +1,9 @@
 # Changelog
 
+## Documentation updates
+
+- Consolidated English and Russian usage instructions and added the Alpha parameter reference, engineering notes, screenshots and measurements.
+
 ## 0.5.0-alpha
 
 - Renamed the application and its build targets to MStorageEmulator. The previous 0.5 project formats and settings namespace remain compatible.
