@@ -3,6 +3,8 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 project_dir=$PWD
+version=$(sed -n 's/^version = "\([0-9][^"]*\)"$/\1/p' Cargo.toml)
+[[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || exit 2
 qt_prefix=${QT_PREFIX:?Set QT_PREFIX to the Qt 6.8.3 desktop SDK directory}
 crate_notices=${MSTORAGE_VENDOR_DIR:-$project_dir/dist/vendor}
 qt_sources=${MSTORAGE_QT_SOURCES:-$project_dir/dist/source-archives}
@@ -88,7 +90,7 @@ cp packaging/THIRD-PARTY.txt "$app/"
 cat packaging/launcher.sh > "$staging/launcher.sh"
 payload_line=$(($(wc -l < "$staging/launcher.sh") + 1))
 sed -i "s/@MSTORAGE_PAYLOAD_LINE@/$payload_line/" "$staging/launcher.sh"
-file=MStorageEmulator-v0.5.0-alpha-linux-x86_64.run
+file=MStorageEmulator-v${version}-linux-x86_64.run
 cat "$staging/launcher.sh" > "$staging/$file"
 tar -C "$app" -czf - . >> "$staging/$file"
 install -m 755 "$staging/$file" "$output/$file"

@@ -55,3 +55,23 @@ For source development, create a branch from `main`, then use `./build.sh`,
 `/usr/bin/mkfs.ext4` path. It passed on CachyOS. It was excluded from the final
 Ubuntu userspace test run because that environment supplies `/sbin/mkfs.ext4`.
 Keep changes focused and write each commit message in English.
+
+## Release automation
+
+Use `./packaging/release.sh check vVERSION` to show the previous reachable
+version tag, changes and worktree status. On a clean `main`, use
+`./packaging/release.sh prepare vVERSION` in the compatible build environment.
+It runs Rust and non-privileged emulator checks, builds the single-file
+artifact and verifies its SHA-256. It tests Qt offscreen. Record manual
+Wayland, X11 or other platform checks in the test report. Prepare has no
+GitHub side effects.
+
+For an authorized release from the same commit, fill in
+[the bilingual release notes](release-notes.template.md) and
+[the test report](test-report.template.md). Run
+`./packaging/release.sh publish vVERSION OWNER/REPO dist/release-notes.md`
+after reviewing the notes and artifact. This checks the existing repository's
+canonical URL and private visibility, pushes main and the tag without forcing,
+and creates a GitHub draft. It downloads both draft assets and compares them
+to the verified local files, then checks privacy again before publishing. Use an authenticated GitHub
+CLI. Keep working notes and generated artifacts under `dist/`.
