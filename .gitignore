@@ -1,0 +1,50 @@
+/target/
+/build/
+*.img
+*.map
+*.sock
+
+# Local project data and simulator state
+/projects/
+*.health
+*.nand
+*.nand-wal
+*.nand-shm
+ssd-*.lock
+**/connection.json
+**/volume.json
+**/project.json.tmp
+
+# Local launcher and checks specific to the adjacent 0.1 installation
+/MechanicalStorageLab05.desktop
+/baseline-0.1.sha256.json
+/tests/check_isolation.py
+/docs/fs-allocation.png
+/docs/heat-map.png
+/docs/overview.png
+/docs/sectors.png
+/docs/ssd-inline-pages.png
+/docs/ssd-nand.png
+
+# Development archive, editor settings and generated files
+/_development_archive/
+/.idea/
+/.vscode/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.swp
+*~
+
+# Local instructions, generated portable bundles and out-of-tree build output
+/AGENTS.md
+/dist/
+/build-*/
+
+# Detailed local documentation and screenshots deferred until after Alpha
+/README.ru.md
+/docs/screenshots/

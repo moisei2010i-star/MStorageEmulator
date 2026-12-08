@@ -1,0 +1,30 @@
+[package]
+name = "mstorage-emulator"
+version = "0.5.0-alpha"
+edition = "2021"
+authors = ["MOISEI"]
+description = "Linux desktop emulator for virtual HDDs and NAND SSDs"
+repository = "https://github.com/moisei2010i-star/MStorageEmulator"
+autobins = false
+[lib]
+name = "mstorage_emulator"
+crate-type = ["cdylib", "rlib"]
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"
+rusqlite = "0.37"
+[profile.release]
+lto = "thin"
+
+[[bin]]
+name = "mstorage-helper"
+path = "src/bin/msl-helper.rs"
+
+[[bin]]
+name = "mstorage-hdd-verify"
+path = "src/bin/msl-verify.rs"
+
+[[bin]]
+name = "mstorage-ssd-verify"
+path = "src/bin/ssd-verify.rs"

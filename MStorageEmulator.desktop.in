@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MStorageEmulator
+Comment=Virtual HDD and SSD emulator
+Comment[ru]=Эмулятор виртуальных HDD и SSD
+Exec="@CMAKE_SOURCE_DIR@/run.sh"
+Icon=drive-harddisk
+Terminal=false
+Categories=Utility;

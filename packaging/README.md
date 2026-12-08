@@ -1,0 +1,57 @@
+# Linux x86_64 Alpha packaging
+
+The portable `.run` bundles the application, the Qt 6.8.3 runtime and QML
+modules, both interface languages, the Rust library and the NBD helper. It uses
+a per-launch private directory and removes that directory when the application
+exits. It needs no installer, FUSE, administrator access for launch, or build
+tools for use. To remove the launcher, delete the downloaded file. Project data
+and Qt settings keep their existing locations.
+
+## Compatibility
+
+| System | Evidence |
+| --- | --- |
+| CachyOS x86_64, kernel 7.3.6-1-cachyos, glibc 2.44 | Tested the packaged GUI in KDE on Wayland and through XWayland (XCB). Both languages, saved language preference, SSD presets and NAND map checks passed. The host NBD module and tools were found. |
+| Ubuntu 22.04.5 userspace, glibc 2.35, SQLite 3.37 | Built and tested the package in an isolated userspace on the CachyOS kernel. Offscreen language, SSD startup and NAND grid checks passed. The non-privileged disk protocol verifiers passed. A native Ubuntu graphical session and kernel integration remain untested. |
+| Arch Linux | Expected to load on an up-to-date x86_64 userspace with the listed libraries. CachyOS results provide related evidence. A separate Arch installation remains untested. |
+| Debian 12 or later | glibc satisfies the package requirement. Supply the listed graphics libraries and check helper paths before attachment. Launch remains untested. |
+| Fedora | Current x86_64 releases generally meet the glibc requirement. Check the listed desktop libraries and helper paths. Launch remains untested. |
+| Linux Mint 21 or later | The Ubuntu-derived userspace provides the expected baseline. Confirm the graphics libraries on the installed edition. Launch remains untested. |
+| openSUSE | Current glibc-based editions are candidates when glibc is 2.35 or later. Check libraries and helper paths on the installed edition. Launch remains untested. |
+
+The shipped ELF files require glibc **2.35** or later. Other CPU architectures,
+musl-based distributions and older glibc environments are outside this build's
+support. A Linux desktop installation needs a working GPU driver stack or Qt
+software rendering, with the appropriate Wayland or X11 libraries. The host
+also supplies SQLite 3, libstdc++, libgcc, fontconfig, FreeType, libGL/EGL and
+common desktop libraries. On minimal X11 installations, install the host's
+XCB and XKB runtime libraries, including libxcb-cursor and libxkbcommon-x11.
+
+NBD attachment uses the host kernel, polkit with an authentication agent,
+udev, kmod and util-linux. RAID 0 additionally needs mdadm and kernel MD support.
+Creating ext4 requires e2fsprogs. This Alpha helper looks for system commands
+under `/usr/bin`. Distributions that install required commands only under
+`/usr/sbin` can run the GUI and local emulation, while attachment or formatting
+may fail. The launcher reports missing tools. Privileged tests were outside
+the test run.
+
+## Rebuild
+
+Use a Linux x86_64 build environment with glibc 2.35, GCC 11 or later, Rust 1.85
+or later, CMake, Ninja, pkg-config, SQLite development files, patchelf and the
+Qt 6.8.3 desktop SDK. Install the Qt Base, Declarative, Wayland, Svg and
+Translations archives and the matching ICU 73.2 runtime. Keep host GL/EGL
+development libraries available for linking.
+
+Run `cargo vendor --locked dist/vendor` to collect crate notices. Download the
+matching Qt module source archives from the Qt 6.8.3 release into
+`dist/source-archives`, together with the ICU 73.2 license as
+`ICU-73.2-LICENSE.txt`. The output includes these notices and Qt sources.
+Set `QT_PREFIX` to the Qt SDK root and run `./packaging/build-portable.sh`.
+Use `dist` for generated artifacts and keep it outside Git.
+
+For source development, create a branch from `main`, then use `./build.sh`,
+`./run.sh` and `cargo test --locked`. The ext4 unit test uses the fixed
+`/usr/bin/mkfs.ext4` path. It passed on CachyOS. It was excluded from the final
+Ubuntu userspace test run because that environment supplies `/sbin/mkfs.ext4`.
+Keep changes focused and write each commit message in English.

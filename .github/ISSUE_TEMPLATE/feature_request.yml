@@ -1,0 +1,23 @@
+name: Feature request
+description: Propose a workflow or capability for MStorageEmulator.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case
+      description: Describe what you are trying to do and any current limitations.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the expected result and the affected workspace.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Examples or references
+      description: Include manufacturer documentation for any proposed preset changes.

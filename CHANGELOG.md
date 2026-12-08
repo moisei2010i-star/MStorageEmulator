@@ -1,0 +1,21 @@
+# Changelog
+
+## 0.5.0
+
+- Renamed the application and its build targets to MStorageEmulator. The previous 0.5 project formats and settings namespace remain compatible.
+- Added an English interface and an in-app English/Russian selector shared by the HDD and SSD workspaces.
+- Added bilingual setup documentation, current screenshots, manufacturer references and GitHub contribution templates.
+
+### HDD
+
+- Models seek, spindle acceleration, rotational latency and sustained transfer, with up to eight independently scheduled heads per disk.
+- Provides 60 educational presets, exact sector inspection, ext4 allocation maps for supported layouts, write history, heat and wear maps, and controlled injection of virtual sector defects.
+
+### SSD
+
+- Models sparse NAND, page-level FTL, read-modify-write, TRIM, on-demand garbage collection, erase wear and block retirement.
+- Persists NAND pages and mapping changes together in SQLite WAL transactions. NBD exposes read, write, FUA, flush and discard.
+- Provides a FIFO controller per SSD, parallel channels within a command, component temperatures, modeled throttling, and live I/O statistics.
+- Offers exact pages and whole-device NAND overviews in the same GPU-rendered view. The catalog contains 47 profiles and 14 capacity presets from 128 MiB to 1 TiB.
+
+See the [current feature limits](docs/STATUS.md) and [preset assumptions](docs/PRESETS.md).
