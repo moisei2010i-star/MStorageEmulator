@@ -46,4 +46,5 @@ __pycache__/
 /build-*/
 
 # Local screenshot candidates
-/docs/screenshots/
+/docs/screenshots/hdd.png
+/docs/screenshots/ssd.png
