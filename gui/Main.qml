@@ -144,8 +144,8 @@ ApplicationWindow {
     ScrollView {
      id:projectScroll
      Layout.fillWidth:true;Layout.fillHeight:true;clip:true
-     contentWidth:availableWidth;rightPadding:effectiveScrollBarWidth
-     Column {width:projectScroll.contentWidth;spacing:4
+     contentWidth:availableWidth;rightPadding:10
+     Column {width:projectScroll.availableWidth;spacing:4
       Repeater{model:lab.projects
        Rectangle {required property var modelData;width:parent.width;height:46;radius:7;color:lab.state.path===modelData.path?"#203b42":"#162330"
         Column{anchors.left:parent.left;anchors.right:removeRecent.left;anchors.leftMargin:10;anchors.verticalCenter:parent.verticalCenter;spacing:1
