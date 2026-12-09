@@ -7,6 +7,10 @@ import MechanicalLab 1.0
 
 ApplicationWindow {
  id: win
+ function confirmProjectDeletion(path) {
+  deleteDialog.targetPath=path
+  deleteDialog.open()
+ }
  width: 1440; height: 940; minimumWidth: Math.ceil(1000*(section==="ssd"?ssdScale:uiScale)); minimumHeight: Math.ceil(620*(section==="ssd"?ssdScale:uiScale))
  visible: true; title: "MStorageEmulator"
  color: "#0c121b"
@@ -102,6 +106,20 @@ ApplicationWindow {
   Led{label:parent.full?"WRITE":"W";tint:"#ffb35b";lit:parent.live?parent.live.writing:parent.drive.phase==="write"||(parent.drive.activity||[]).indexOf("write")>=0}
   Led{label:"SEEK";tint:"#bc96ff";lit:parent.live?parent.live.seeking:parent.drive.phase==="seek"}
   Led{label:parent.full?"ERROR":"ERR";tint:"#ff6c7a";lit:parent.live?parent.live.failed:!!parent.drive.error}
+ }
+ Dialog {
+  id:deleteDialog;objectName:"deleteProjectDialog"
+  property string targetPath:""
+  scale:win.section==="ssd"?win.ssdScale:win.uiScale
+  width:550;title:qsTranslate("MStorage", "Переместить проект в корзину?")
+  modal:true;parent:Overlay.overlay;popupType:Popup.Item;transformOrigin:Popup.TopLeft
+  x:(win.width-width*scale)/2;y:(win.height-height*scale)/2;margins:-1
+  standardButtons:Dialog.Cancel|Dialog.Ok
+  contentItem:Label {
+   text:qsTranslate("MStorage", "Проект и его образы будут перемещены в корзину.")+"\n"+deleteDialog.targetPath
+   wrapMode:Text.WrapAnywhere;color:"#dbe9f4"
+  }
+  onAccepted:lab.deleteProject(deleteDialog.targetPath)
  }
  Item {
   id: workspace
@@ -500,24 +518,6 @@ ApplicationWindow {
   }
  }
  Dialog{scale:win.section==="ssd"?win.ssdScale:win.uiScale;id:errorDialog;objectName:"mainErrorDialog";title:qsTranslate("MStorage", "Операция не выполнена");modal:true;parent:Overlay.overlay;popupType:Popup.Item;transformOrigin:Popup.TopLeft;x:(win.width-width*scale)/2;y:(win.height-height*scale)/2;margins:-1;width:660;standardButtons:Dialog.Ok;onAccepted:lab.clearError();contentItem:Label{text:win.localized(lab.error);wrapMode:Text.Wrap;color:"#ffb5bb"}}
- function confirmProjectDeletion(path) {
-  deleteDialog.targetPath=path
-  deleteDialog.open()
- }
- Dialog {
-  id:deleteDialog;objectName:"deleteProjectDialog"
-  property string targetPath:""
-  scale:win.section==="ssd"?win.ssdScale:win.uiScale
-  width:550;title:qsTranslate("MStorage", "Переместить проект в корзину?")
-  modal:true;parent:Overlay.overlay;popupType:Popup.Item;transformOrigin:Popup.TopLeft
-  x:(win.width-width*scale)/2;y:(win.height-height*scale)/2;margins:-1
-  standardButtons:Dialog.Cancel|Dialog.Ok
-  contentItem:Label {
-   text:qsTranslate("MStorage", "Проект и его образы будут перемещены в корзину.")+"\n"+deleteDialog.targetPath
-   wrapMode:Text.WrapAnywhere;color:"#dbe9f4"
-  }
-  onAccepted:lab.deleteProject(deleteDialog.targetPath)
- }
  Dialog{scale:win.uiScale;id:preferences;title:qsTranslate("MStorage", "Настройки интерфейса");modal:true;parent:Overlay.overlay;popupType:Popup.Item;transformOrigin:Popup.TopLeft;x:(win.width-width*scale)/2;y:(win.height-height*scale)/2;margins:-1;width:520;standardButtons:Dialog.Close;contentItem:ColumnLayout{spacing:16;
   Label{text:qsTranslate("MStorage", "Главное окно: ")+Math.round(win.uiScale*100)+"%";color:"#e3edf7"}
   Slider{Layout.fillWidth:true;from:0.65;to:1.6;stepSize:0.05;value:win.uiScale;onMoved:win.uiScale=value}
