@@ -5,7 +5,9 @@ usage() {
     cat <<'HELP'
 Usage: packaging/release.sh check vVERSION
        packaging/release.sh prepare vVERSION
-       packaging/release.sh publish vVERSION OWNER/REPO BILINGUAL_NOTES.md
+       packaging/release.sh preflight vVERSION OWNER/REPO
+       packaging/release.sh draft vVERSION OWNER/REPO BILINGUAL_NOTES.md
+       packaging/release.sh publish vVERSION OWNER/REPO CLEAN_TEST_REPORT.md
 HELP
 }
 fail() { printf '%s\n' "$*" >&2; exit 1; }
@@ -15,11 +17,12 @@ action=${1:-}
 tag=${2:-}
 case "$action" in
     check|prepare) [[ $# == 2 ]] || { usage >&2; exit 2; } ;;
-    publish) [[ $# == 4 ]] || { usage >&2; exit 2; } ;;
+    preflight) [[ $# == 3 ]] || { usage >&2; exit 2; } ;;
+    draft|publish) [[ $# == 4 ]] || { usage >&2; exit 2; } ;;
     *) usage >&2; exit 2 ;;
 esac
 [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]] ||
-    fail "Expected a version tag such as v0.5.1-alpha."
+    fail "Expected vMAJOR.MINOR.PATCH with an optional prerelease suffix."
 cd "$(dirname "$0")/.."
 root=$PWD
 version=${tag#v}
@@ -30,9 +33,8 @@ grep -Fq "project(MStorageEmulator VERSION ${version%%-*} LANGUAGES" CMakeLists.
     fail "CMake version does not match $tag."
 grep -Fq "setApplicationVersion(\"$version\")" gui/main.cpp ||
     fail "Application version does not match $tag."
-for document in CHANGELOG.md README.md README.ru.md; do
-    grep -Fq "$version" "$document" || fail "Update the version in $document."
-done
+grep -Fxq -e "## $version" -e "## $tag" CHANGELOG.md ||
+    fail "Add a changelog heading for $tag."
 
 previous=$(git describe --tags --abbrev=0 --match 'v[0-9]*' --exclude "$tag" HEAD 2>/dev/null || :)
 printf 'Release %s at %s\nPrevious reachable version tag: %s\n' "$tag" "$commit" "${previous:-none}"
@@ -46,8 +48,10 @@ fi
 git status --short
 [[ $action != check ]] || exit 0
 
-[[ $(git branch --show-current) == main ]] || fail "Release from main."
-[[ -z $(git status --porcelain) ]] || fail "Commit the reviewed changes before releasing."
+if [[ $action != preflight ]]; then
+    [[ $(git branch --show-current) == main ]] || fail "Release from main."
+    [[ -z $(git status --porcelain) ]] || fail "Commit the reviewed changes before releasing."
+fi
 artifact=MStorageEmulator-$tag-linux-x86_64.run
 release_dir="$root/dist/releases/$tag"
 
@@ -89,60 +93,108 @@ if [[ $action == prepare ]]; then
 fi
 
 repo=$3
-notes=$4
 [[ $repo == moisei2010i-star/MStorageEmulator ]] ||
     fail "Select moisei2010i-star/MStorageEmulator."
-check_repository() {
-    local actual
-    actual=$(gh repo view "$repo" --json nameWithOwner,url,visibility \
-        --jq '[.nameWithOwner, .url, .visibility] | @tsv')
-    [[ $actual == "$repo"$'\t'"https://github.com/$repo"$'\t'PRIVATE ]] ||
-        fail "GitHub did not confirm the expected repository name, URL and private visibility."
-}
-check_repository
-[[ -s $notes ]] && grep -Fxq '## English' "$notes" && grep -Fxq '## Русский' "$notes" ||
-    fail "Provide completed release notes with English and Russian headings."
-if grep -Eq '<(VERSION|PREVIOUS_TAG|features|подтверждённые)' "$notes"; then
-    fail "Replace the remaining release-note placeholders."
-fi
-[[ -f $release_dir/source-commit && $(cat "$release_dir/source-commit") == "$commit" ]] ||
-    fail "Prepare and test an artifact from the current commit first."
-(cd "$release_dir" && sha256sum -c "$artifact.sha256")
+repo_url="https://github.com/$repo"
 origin_url=$(git remote get-url origin)
 case "$origin_url" in
-    "https://github.com/$repo"|"https://github.com/$repo.git"|"git@github.com:$repo.git") ;;
+    "$repo_url"|"$repo_url.git"|"git@github.com:$repo.git") ;;
     *) fail "Git origin does not match $repo." ;;
 esac
-if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
-    fail "$tag already has a GitHub release."
-fi
-if git show-ref --verify --quiet "refs/tags/$tag"; then
-    [[ $(git rev-parse "$tag^{commit}") == "$commit" ]] ||
-        fail "$tag already points to another commit."
-else
-    git tag -a "$tag" -m "MStorageEmulator $tag"
+check_repository() {
+    local actual permission
+    actual=$(gh repo view "$repo" --json nameWithOwner,url,viewerPermission \
+        --jq '[.nameWithOwner, .url, .viewerPermission] | @tsv')
+    permission=${actual##*$'\t'}
+    [[ $actual == "$repo"$'\t'"$repo_url"$'\t'"$permission" ]] ||
+        fail "GitHub did not confirm the expected repository name and URL."
+    case "$permission" in
+        ADMIN|MAINTAIN|WRITE) ;;
+        *) fail "GitHub did not confirm write access." ;;
+    esac
+    [[ $(gh api "repos/$repo/immutable-releases" --jq .enabled) == true ]] ||
+        fail "Enable release immutability before publishing."
+}
+check_repository
+if [[ $action == preflight ]]; then
+    printf 'Read-only preflight passed for %s. No tag, draft or release written.\n' "$repo_url"
+    exit 0
 fi
 
-git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
-    push --atomic origin refs/heads/main:refs/heads/main "refs/tags/$tag:refs/tags/$tag"
+verify_checksum() {
+    local directory=$1 digest
+    digest=$(sha256sum -- "$directory/$artifact")
+    [[ $(cat "$directory/$artifact.sha256") == "${digest%% *}  $artifact" ]] ||
+        fail "Checksum or checksum filename mismatch for $artifact."
+}
+[[ -f $release_dir/source-commit && $(cat "$release_dir/source-commit") == "$commit" ]] ||
+    fail "Prepare and test an artifact from the current commit first."
+verify_checksum "$release_dir"
+
+expected_prerelease=false
 release_flags=()
-if [[ $version == *-* ]]; then release_flags+=(--prerelease); fi
-gh release create "$tag" --repo "$repo" --draft --verify-tag "${release_flags[@]}" \
-    --title "MStorageEmulator $tag" --notes-file "$notes" \
-    "$release_dir/$artifact" "$release_dir/$artifact.sha256"
-[[ $(gh release view "$tag" --repo "$repo" --json isDraft --jq .isDraft) == true ]] ||
-    fail "Expected a draft release."
-remote_assets=$(gh release view "$tag" --repo "$repo" --json assets \
-    --jq '.assets | map(.name) | sort | join("\n")')
-[[ $remote_assets == $(printf '%s\n' "$artifact" "$artifact.sha256" | sort) ]] ||
-    fail "The draft asset list differs from the two expected files."
-download=$(mktemp -d)
-trap 'rm -rf -- "$download"' EXIT
-gh release download "$tag" --repo "$repo" --dir "$download" \
-    --pattern "$artifact" --pattern "$artifact.sha256"
-cmp "$release_dir/$artifact.sha256" "$download/$artifact.sha256"
-cmp "$release_dir/$artifact" "$download/$artifact"
-(cd "$download" && sha256sum -c "$artifact.sha256")
+if [[ $version == *-* ]]; then
+    expected_prerelease=true
+    release_flags+=(--prerelease)
+fi
+verify_draft() {
+    local state remote_assets download
+    state=$(gh release view "$tag" --repo "$repo" --json isDraft,isPrerelease,tagName \
+        --jq '[.tagName, .isDraft, .isPrerelease] | @tsv')
+    [[ $state == "$tag"$'\t'true$'\t'"$expected_prerelease" ]] ||
+        fail "Expected an unpublished draft with the release's prerelease status."
+    [[ $(gh api "repos/$repo/commits/$tag" --jq .sha) == "$commit" ]] ||
+        fail "The remote tag does not resolve to the prepared commit."
+    remote_assets=$(gh release view "$tag" --repo "$repo" --json assets \
+        --jq '.assets | map(.name) | sort | join("\n")')
+    [[ $remote_assets == $(printf '%s\n' "$artifact" "$artifact.sha256" | sort) ]] ||
+        fail "The draft asset list differs from the two expected files."
+    download=$(mktemp -d)
+    trap "rm -rf -- $(printf '%q' "$download")" EXIT
+    gh release download "$tag" --repo "$repo" --dir "$download" \
+        --pattern "$artifact" --pattern "$artifact.sha256"
+    cmp "$release_dir/$artifact.sha256" "$download/$artifact.sha256"
+    cmp "$release_dir/$artifact" "$download/$artifact"
+    verify_checksum "$download"
+    rm -rf -- "$download"
+    trap - EXIT
+}
+
+if [[ $action == draft ]]; then
+    notes=$4
+    [[ -s $notes ]] && grep -Fxq '## English' "$notes" && grep -Fxq '## Русский' "$notes" ||
+        fail "Provide completed release notes with English and Russian headings."
+    if grep -Eq '<(VERSION|PREVIOUS_TAG|features|подтверждённые)' "$notes"; then
+        fail "Replace the remaining release-note placeholders."
+    fi
+    if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
+        fail "$tag already has a GitHub release or draft."
+    fi
+    if git show-ref --verify --quiet "refs/tags/$tag"; then
+        [[ $(git rev-parse "$tag^{commit}") == "$commit" ]] ||
+            fail "$tag already points to another commit."
+    else
+        git tag -a "$tag" -m "MStorageEmulator $tag"
+    fi
+    GIT_TERMINAL_PROMPT=0 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
+        push --atomic "$repo_url.git" refs/heads/main:refs/heads/main "refs/tags/$tag:refs/tags/$tag"
+    gh release create "$tag" --repo "$repo" --draft --verify-tag "${release_flags[@]}" \
+        --title "MStorageEmulator $tag" --notes-file "$notes" \
+        "$release_dir/$artifact" "$release_dir/$artifact.sha256"
+    verify_draft
+    printf '%s\n' 'Draft verified. Test the downloaded artifact in a clean environment before publishing.'
+    exit 0
+fi
+
+report=$4
+checksum=$(sha256sum -- "$release_dir/$artifact")
+[[ -s $report ]] && grep -Fq "$tag" "$report" && grep -Fq "$commit" "$report" &&
+    grep -Fq "${checksum%% *}" "$report" ||
+    fail "Provide the completed clean-environment report with the tag, source commit and artifact SHA-256."
+verify_draft
 check_repository
 gh release edit "$tag" --repo "$repo" --draft=false
-gh release view "$tag" --repo "$repo" --json url,isDraft,isPrerelease,tagName,assets
+[[ $(gh release view "$tag" --repo "$repo" --json isDraft,isImmutable,isPrerelease \
+    --jq '[.isDraft, .isImmutable, .isPrerelease] | @tsv') == false$'\t'true$'\t'"$expected_prerelease" ]] ||
+    fail "GitHub did not report the expected published immutable state."
+gh release view "$tag" --repo "$repo" --json url,isImmutable,isPrerelease,tagName,assets

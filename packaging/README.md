@@ -57,23 +57,37 @@ Keep changes focused and write each commit message in English.
 
 ## Release automation
 
-The release helper currently expects version strings in both README entry points.
-Adapt this validation to version-independent documentation before using it.
+Use `./packaging/release.sh check vVERSION` to validate release metadata
+and show the previous tag, source changes and working tree. Update the
+versioned build metadata and the changelog heading for a release. The user
+guide keeps one version-independent download path.
 
-Use `./packaging/release.sh check vVERSION` to show the previous reachable
-version tag, changes and worktree status. On a clean `main`, use
-`./packaging/release.sh prepare vVERSION` in the compatible build environment.
+Use `./packaging/release.sh preflight vVERSION OWNER/REPO` to verify repository
+identity, write access and release immutability without changing GitHub.
+Run `prepare vVERSION` on a clean `main` in the compatible build environment.
 It runs Rust and non-privileged emulator checks, builds the single-file
 artifact and verifies its SHA-256. It tests Qt offscreen. Record manual
-Wayland, X11 or other platform checks in the test report. Prepare has no
-GitHub side effects.
+Wayland, X11 or other platform checks in the test report.
 
-For an authorized release from the same commit, fill in
-[the bilingual release notes](release-notes.template.md) and
-[the test report](test-report.template.md). Run
-`./packaging/release.sh publish vVERSION OWNER/REPO dist/release-notes.md`
-after reviewing the notes and artifact. This checks the existing repository's
-canonical URL and configured visibility, pushes main and the tag without forcing,
-and creates a GitHub draft. It downloads both draft assets and compares them
-to the verified local files, then rechecks visibility before publishing. Use an authenticated GitHub
-CLI. Keep working notes and generated artifacts under `dist/`.
+For an authorized release from the same commit, fill in the
+[bilingual release notes](release-notes.template.md). Run
+`./packaging/release.sh draft vVERSION OWNER/REPO dist/release-notes.md`.
+It pushes main and the tag without forcing, creates a draft and verifies
+that both downloaded GitHub assets match the prepared files. Use an
+authenticated GitHub CLI. Preserve the repository's configured visibility.
+
+Test the downloaded draft artifact in a clean environment. Complete the
+[test report](test-report.template.md), including the exact tag, commit and
+artifact SHA-256. Then run
+`./packaging/release.sh publish vVERSION OWNER/REPO dist/test-report.md`.
+This rechecks the draft, tag, artifact and immutability before publishing.
+Keep reports and generated artifacts under `dist/`.
+
+### Contributor automation boundary
+
+The repository has no GitHub Actions workflow. Any future workflow for
+untrusted pull requests should use the `pull_request` event, a read-only
+token and no release secrets. Avoid checking out or running contributor
+code with `pull_request_target` or another privileged event. Keep publishing
+in a separate, maintainer-authorized workflow restricted to reviewed commits,
+with explicitly scoped write permissions and protected credentials.
