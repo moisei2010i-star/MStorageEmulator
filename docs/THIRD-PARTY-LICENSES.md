@@ -27,9 +27,7 @@ dependencies separately.
 ## Original Alpha
 
 [Qt 6.8.3 sources, notices and replacement instructions](https://github.com/moisei2010i-star/MStorageEmulator/tree/d1f64921cb5c443dd367a3ecd6f939028935710a/alpha-qt)
-for the v0.5.0-alpha Linux bundle. The companion records the unresolved
-license designation for the wl-shell plugin.
+for the v0.5.0-alpha Linux bundle. The [wl-shell licensing note](QT-WL-SHELL.md) explains the SDK SPDX entry and the LGPL-3.0 source grant.
 
 [Исходники Qt, уведомления и инструкция по замене библиотек](https://github.com/moisei2010i-star/MStorageEmulator/tree/d1f64921cb5c443dd367a3ecd6f939028935710a/alpha-qt)
-для сборки v0.5.0-alpha. В комплекте описано расхождение в лицензировании
-плагина wl-shell.
+для сборки v0.5.0-alpha. [Примечание о wl-shell](QT-WL-SHELL.md) объясняет запись SDK SPDX и применимость LGPL-3.0.
