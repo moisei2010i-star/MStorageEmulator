@@ -60,6 +60,8 @@ XKB runtime libraries and, on Debian 12, `libxcb-shape0`. If the temporary files
 
 ### Updates, projects and removal
 
+Use **Show project folder** to find the active project and its images. **Delete project** asks for confirmation before moving the entire project folder and its images to the desktop trash. Disconnect attached devices first.
+
 A project lives in the folder chosen at creation. The wizard suggests a folder
 under Qt's per-user application data location. On Linux the default is
 `~/.local/share/MechanicalStorageLab05/Mechanical Storage Lab 0.5/projects/`;
@@ -181,6 +183,8 @@ Qt и движок уже внутри переносимого файла. Пр
    просмотр доступен до подключения устройства к Linux.
 
 ### Обновление, проекты и удаление
+
+Кнопка **Показать проект в папке** открывает папку активного проекта и его образов. Кнопка **Удалить проект** запрашивает подтверждение перед перемещением всей папки проекта и образов в корзину. Сначала отключите подключённые накопители.
 
 Проект хранится в выбранной при создании папке. Мастер предлагает каталог
 в пользовательской области данных Qt. В Linux по умолчанию это

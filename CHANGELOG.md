@@ -6,6 +6,11 @@
 
 - Consolidated English and Russian usage instructions and added the Alpha parameter reference, engineering notes, screenshots and measurements.
 
+## 0.5.1
+
+- Fixed project deletion when the confirmation dialog passed the creation wizard's path instead of the selected project path.
+- Added visible project deletion and folder buttons to the HDD and SSD workspaces.
+
 ## 0.5.0-alpha
 
 - Renamed the application and its build targets to MStorageEmulator. The previous 0.5 project formats and settings namespace remain compatible.
