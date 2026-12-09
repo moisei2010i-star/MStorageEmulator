@@ -1,11 +1,33 @@
 # Linux x86_64 packaging
 
-The portable `.run` bundles the application, the Qt 6.8.3 runtime and QML
-modules, both interface languages, the Rust library and the NBD helper. It uses
-a per-launch private directory and removes that directory when the application
-exits. It needs no installer, FUSE, administrator access for launch, or build
-tools for use. To remove the launcher, delete the downloaded file. Project data
-and Qt settings keep their existing locations.
+The Linux x86_64 `.run` bundles the application, Qt, both interface
+languages and the NBD helper. It extracts to a temporary directory on each
+launch. A graphical launch opens the setup window, where you can choose
+portable mode, portable mode with local data, or per-user installation.
+The setup window has English and Russian language choices.
+After downloading, grant execute permission before opening the file.
+
+| Mode | Command | Data location |
+| --- | --- | --- |
+| Setup window | `./MStorageEmulator-VERSION-linux-x86_64.run --setup` | Select a mode in the window. |
+| Portable app | `./MStorageEmulator-VERSION-linux-x86_64.run --portable` | Existing user settings and projects. |
+| Portable app and data | `./MStorageEmulator-VERSION-linux-x86_64.run --portable-data ./MStorageEmulator-data` | The chosen writable folder. Move it along with the app file. |
+| Install or update | `./MStorageEmulator-VERSION-linux-x86_64.run --install` | Existing user settings and projects. |
+
+A plain terminal launch starts the portable app. The setup window's
+local-data option creates `MStorageEmulator-data` next to the executable
+and uses it for default project locations, settings and caches. Projects
+explicitly saved outside that directory remain where you saved them. After
+moving the portable data folder to a different path, reopen projects from
+their new location if they are missing from the recent list.
+
+Installation keeps a copy under `${XDG_DATA_HOME:-$HOME/.local/share}/mstorage-emulator`
+and creates a standard desktop entry under the same XDG data directory's
+`applications` folder. Reopening a newer setup file offers an update.
+The installer copies and compares the new file before replacing the
+installed executable. In Niri or another standalone compositor, open the
+desktop entry using an application launcher that reads XDG desktop entries.
+Calling the `.run` from a terminal also works without an application launcher.
 
 ## Compatibility
 

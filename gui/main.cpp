@@ -37,15 +37,25 @@ int main(int argc, char **argv) {
   qmlRegisterType<LiveState>("MechanicalLab", 1, 0, "LiveState");
   qmlRegisterType<Platter>("MechanicalLab", 1, 0, "Platter");
   qmlRegisterType<NandView>("MechanicalLab", 1, 0, "NandView");
-  Bridge bridge;
-  QQmlEngine::setObjectOwnership(&bridge, QQmlEngine::CppOwnership);
+  std::unique_ptr<Bridge> bridgeStorage;
   std::unique_ptr<Language> language;
   QQmlApplicationEngine engine;
   const auto arguments = app.arguments();
+  const bool packageMenu = arguments.contains("--package-menu");
   const int languageOption = arguments.indexOf("--language");
-  language = std::make_unique<Language>(engine, languageOption >= 0 ? arguments.value(languageOption + 1) : QString());
+  language = std::make_unique<Language>(engine, languageOption >= 0 ? arguments.value(languageOption + 1) : QString(), !packageMenu);
   QQmlEngine::setObjectOwnership(language.get(), QQmlEngine::CppOwnership);
   engine.rootContext()->setContextProperty("uiLanguage", language.get());
+  if (packageMenu) {
+    engine.rootContext()->setContextProperty("packageInstalled", qEnvironmentVariableIsSet("MSTORAGE_PACKAGE_INSTALLED"));
+    engine.rootContext()->setContextProperty("packageError", qEnvironmentVariable("MSTORAGE_PACKAGE_ERROR"));
+    QObject::connect(&engine, &QQmlApplicationEngine::exit, &app, &QCoreApplication::exit);
+    engine.load(QUrl("qrc:/gui/PackageMenu.qml"));
+    return engine.rootObjects().isEmpty() ? 1 : app.exec();
+  }
+  bridgeStorage = std::make_unique<Bridge>();
+  auto &bridge = *bridgeStorage;
+  QQmlEngine::setObjectOwnership(&bridge, QQmlEngine::CppOwnership);
   engine.rootContext()->setContextProperty("lab", &bridge);
   engine.load(QUrl("qrc:/gui/Main.qml"));
   if (engine.rootObjects().isEmpty())

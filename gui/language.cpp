@@ -10,8 +10,9 @@
 #include <QQmlApplicationEngine>
 #include <QSettings>
 
-Language::Language(QQmlApplicationEngine &engine, const QString &overrideCode)
-    : m_engine(engine) {
+Language::Language(QQmlApplicationEngine &engine, const QString &overrideCode,
+                   bool saveSelection)
+    : m_engine(engine), m_saveSelection(saveSelection) {
   QFile catalog(":/translations/en.json");
   if (catalog.open(QIODevice::ReadOnly)) {
     const auto objects = QJsonDocument::fromJson(catalog.readAll()).object();
@@ -35,7 +36,8 @@ Language::Language(QQmlApplicationEngine &engine, const QString &overrideCode)
 void Language::setCode(const QString &code) {
   if ((code != "en" && code != "ru") || code == m_code)
     return;
-  QSettings().setValue("ui/language", code);
+  if (m_saveSelection)
+    QSettings().setValue("ui/language", code);
   apply(code);
 }
 

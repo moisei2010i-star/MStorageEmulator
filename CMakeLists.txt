@@ -15,6 +15,6 @@ else()
   target_compile_definitions(MStorageEmulator PRIVATE MSL_HELPER="${MSTORAGE_RUST_TARGET}/${MSL_RUST_PROFILE}/mstorage-helper")
 endif()
 set_target_properties(MStorageEmulator PROPERTIES BUILD_RPATH "${MSTORAGE_RUST_TARGET}/${MSL_RUST_PROFILE}")
-qt_add_resources(MStorageEmulator "qml" PREFIX "/" FILES translations/en.json gui/Main.qml gui/LanguagePicker.qml gui/SsdPanel.qml gui/SsdPresets.js tests/ui_checks.js tests/sector_checks.js tests/health_checks.js tests/ssd_checks.js tests/ssd_grid_checks.js)
+qt_add_resources(MStorageEmulator "qml" PREFIX "/" FILES translations/en.json gui/Main.qml gui/PackageMenu.qml gui/LanguagePicker.qml gui/SsdPanel.qml gui/SsdPresets.js tests/ui_checks.js tests/sector_checks.js tests/health_checks.js tests/ssd_checks.js tests/ssd_grid_checks.js)
 
 configure_file(MStorageEmulator.desktop.in MStorageEmulator.desktop @ONLY)
