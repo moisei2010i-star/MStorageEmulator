@@ -1,0 +1,64 @@
+# MStorageEmulator User License
+
+## English
+
+Copyright © MOISEI and the relevant contributors. All rights reserved except
+as expressly granted under this license or independently applicable terms.
+
+1. **Scope.** This license applies to original MStorageEmulator project
+   code and assets for which the copyright holder offers it. It applies to
+   the project portions of source distributions, modified versions and
+   executables. Third-party components have their own terms.
+2. **Free use and internal modifications.** Individuals, organizations and educational institutions may use the program free of charge for personal, professional, commercial, research and teaching purposes. They may inspect the source and copy and modify the program for their own use or internal use within their organization or institution. Retain all authorship, copyright and license notices. Sale, republication and external distribution are governed by Sections 4 and 5.
+3. **Contributions.** You may propose changes through pull requests to the official repository. By separately and expressly accepting this clause for a contribution, you grant MOISEI a non-exclusive, worldwide, royalty-free, perpetual and irrevocable copyright license to reproduce, modify, incorporate, publish, distribute and sublicense the contribution as part of MStorageEmulator or versions derived from it, under terms chosen by MOISEI, including different terms for future releases. You retain your copyright. Submit only material you are authorized to license and identify third-party material and its terms.
+4. **Redistribution.** Except as permitted below or by law, you may not
+   redistribute, republish or sell the project’s own code or assets, or
+   distribute builds or modifications containing that material, without
+   prior permission from the relevant copyright holder.
+5. **GitHub and third-party rights.** Nothing in this license takes away
+   permissions granted under GitHub’s applicable terms, including viewing
+   or forking a public repository on GitHub where those terms allow it.
+   Third-party components remain governed by their own licenses. This
+   license imposes no restriction on exercising those rights, including
+   redistributing or replacing third-party libraries, or reverse
+   engineering a combined work to debug modifications to an LGPL library
+   where its license permits it.
+6. **Later versions.** Rights holders may offer future versions of their
+   own material under different terms. MOISEI may include contributions to the extent authorized under Section 3 or by separate permission. A later license does not retroactively
+   revoke a license already granted for a copy under this license.
+7. **Disclaimer.** To the extent permitted by law, the program is provided
+   as is, without warranties. Mandatory legal rights remain unaffected.
+
+## Русский
+
+Авторские права © MOISEI и соответствующие участники. Все права сохранены,
+кроме прямо предоставленных настоящей лицензией или иными применимыми
+условиями.
+
+1. **Область действия.** Лицензия применяется к оригинальному коду и
+   материалам проекта MStorageEmulator, которые правообладатель предлагает
+   на этих условиях. Она распространяется на части проекта в исходных
+   дистрибутивах, модифицированных версиях и исполняемых сборках. У
+   сторонних компонентов собственные условия.
+2. **Бесплатное использование и внутренние изменения.** Физические лица, организации и образовательные учреждения могут бесплатно пользоваться программой в личных, профессиональных, коммерческих, исследовательских и учебных целях. Они могут просматривать исходный код, копировать и изменять программу для собственного использования или для внутреннего использования в своей организации или учреждении. Сохраняйте сведения об авторстве, уведомления об авторских правах и условия лицензирования. Продажа, перепубликация и распространение за пределами организации регулируются разделами 4 и 5.
+3. **Вклад в проект.** Вы можете предлагать изменения через pull requests в официальном репозитории. Отдельно и явно согласившись с этим пунктом в отношении конкретного вклада, вы предоставляете MOISEI неисключительную, всемирную, безвозмездную, бессрочную и безотзывную лицензию на воспроизведение, изменение, включение в проект, публикацию, распространение и сублицензирование вклада в составе MStorageEmulator или производных от него версий на условиях, выбранных MOISEI, включая иные условия будущих выпусков. Авторские права на вклад остаются у вас. Отправляйте только материалы, которые вправе лицензировать, и указывайте сторонние материалы и условия их использования.
+4. **Распространение.** Если исключения ниже или закон не предусматривают
+   иное, нельзя распространять, перепубликовывать или продавать собственный
+   код и материалы проекта, а также распространять сборки или модификации,
+   содержащие эти материалы, без предварительного разрешения
+   соответствующего правообладателя.
+5. **Права GitHub и сторонних компонентов.** Лицензия не ограничивает
+   разрешения, предоставленные применимыми условиями GitHub, включая
+   просмотр и создание форков публичного репозитория на GitHub, когда это
+   разрешено такими условиями. Сторонние компоненты сохраняют свои лицензии.
+   Ничто здесь не ограничивает осуществление этих прав, в том числе
+   распространение и замену сторонних библиотек или обратную разработку
+   комбинированного произведения для отладки изменений LGPL-библиотеки, если
+   её лицензия это разрешает.
+6. **Будущие версии.** Правообладатели могут выпускать новые версии своих
+   материалов на иных условиях. MOISEI вправе включать вклады в пределах разрешения по разделу 3 или отдельного соглашения. Последующая лицензия не отзывает задним
+   числом разрешения, уже предоставленные для полученной копии на этих
+   условиях.
+7. **Отказ от гарантий.** В допустимой законом мере программа
+   предоставляется «как есть», без гарантий. Права, которые закон не
+   позволяет ограничить, сохраняются.

@@ -13,3 +13,17 @@ Open an issue for reproducible bugs, feature proposals, and corrections to a dri
 ## Submit a report or patch
 
 Include the application version, Linux distribution and Qt version as applicable. List checks run and provide minimal steps that reproduce the issue. Review logs and screenshots for usernames, absolute local paths, secrets and image contents before attaching them. Keep virtual disk images, generated builds, personal settings and the development archive out of a pull request.
+
+## Contributor consent
+
+Before merge, each rights holder must expressly accept section 3 of the
+[project license](LICENSE) for their contribution. Use the statement in
+[Pull requests and contributor consent](docs/CONTRIBUTOR-AGREEMENT.md).
+Identify any third-party material and its license in the PR.
+
+## Согласие на вклад
+
+До слияния каждый правообладатель должен явно принять раздел 3
+[лицензии проекта](LICENSE) в отношении своего вклада. Используйте
+[форму согласия](docs/CONTRIBUTOR-AGREEMENT.md) и укажите сторонние материалы
+и их лицензии в pull request.
