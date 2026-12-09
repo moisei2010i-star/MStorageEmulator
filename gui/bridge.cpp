@@ -384,23 +384,24 @@ void Bridge::sample() {
   emit historyChanged();
 }
 
+void Bridge::openProjectFolder(QString path) {
+  if (!QFileInfo(path).isDir() || !QDesktopServices::openUrl(QUrl::fromLocalFile(path)))
+    fail("Не удалось открыть папку проекта.");
+}
 void Bridge::deleteProject(QString path) {
+  if (m_busy || m_fsBusy) {
+    fail("Дождитесь окончания операции");
+    return;
+  }
   QFile marker(path+"/msl05.json");if(QFileInfo(marker).isSymLink()||!marker.open(QIODevice::ReadOnly)||QJsonDocument::fromJson(marker.readAll()).object()["format"].toInt()!=5){fail("Удалять из версии 0.5 можно только её собственные проекты. Проекты 0.1 защищены.");return;}
   if (!QFile::exists(path + "/project.json")) {
     fail("В папке отсутствует project.json");
     return;
   }
-  if (m_state["path"].toString() == path) {
-    if (!canClose())
+  if (m_hasProject && QFileInfo(path).canonicalFilePath() ==
+                          QFileInfo(m_state["path"].toString()).canonicalFilePath()) {
+    if (!canClose() || !closeProject())
       return;
-    auto r = call({{"cmd", "close"}});
-    if (!r["ok"].toBool()) {
-      fail(r["error"].toString());
-      return;
-    }
-    m_hasProject = false;
-    m_state.clear();
-    emit changed();
   }
   QString trash;
   if (!QFile::moveToTrash(path, &trash)) {

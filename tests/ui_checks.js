@@ -1,4 +1,4 @@
-// Exercises the real QML controls and Rust validator, without creating or attaching a disk.
+// Exercises the real QML controls and Rust validator using local, unattached images.
 function require(condition, message) { if (!condition) throw new Error(message); }
 function stage(n) {
     var wizard = ui.creationWizard, profile = ui.diskPreset;
@@ -56,6 +56,22 @@ function stage(n) {
         require(ui.connectMode.currentIndex===(lab.isVirginProject()?2:0), "Wrong connection mode for new/existing project");
         ui.connectDialog.close();
         require(lab.canClose(), "Closing monitor changed device ownership");
+        var path = lab.projectRoot() + "/delete-check-" + Date.now();
+        var config = lab.defaults();
+        config.capacity = 64 * 1048576;
+        require(lab.createProject(path, "Disposable deletion check", 1, false, 65536, config),
+                "Deletion fixture failed: " + lab.error);
+        window.confirmProjectDeletion(path);
+        require(ui.deleteProjectDialog.targetPath === path, "Confirmation lost the project path");
+        ui.deleteProjectDialog.reject();
+        require(lab.state.path === path, "Cancel affected the active project");
+        window.confirmProjectDeletion(path);
+        ui.deleteProjectDialog.accept();
+        require(!lab.state.path && !lab.error, "Confirmed deletion failed: " + lab.error);
+        lab.openProject(path);
+        require(!lab.state.path && lab.error, "Deleted project is still openable");
+        lab.clearError();
+        console.log("PASS: cancel preserves a project and confirmation moves a format-5 project to trash");
         console.log("PASS: 60 presets, Russian decimals, invalid input retained, 65/160% independent window scales and zoom controls, monitor lifecycle and all HDD, virtualized scrolling");
     }
 }

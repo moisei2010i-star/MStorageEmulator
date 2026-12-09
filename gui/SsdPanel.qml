@@ -124,6 +124,8 @@ if(r._id!==selected||Number(r._first)!==first||r._pages!==pageMode||r._count!==m
    Caption{Layout.fillWidth:true;Layout.minimumWidth:0;text:qsTranslate("MStorage", "Масштаб SSD · Ctrl + / − / 0")}
    Button{text:qsTranslate("MStorage", "＋ Создать SSD-проект");Layout.fillWidth:true;Layout.minimumWidth:0;onClicked:create.open()}
    Button{text:qsTranslate("MStorage", "Открыть проект…");Layout.fillWidth:true;Layout.minimumWidth:0;onClicked:openProject.open()}
+   Button{text:qsTranslate("MStorage", "Показать проект в папке");Layout.fillWidth:true;Layout.minimumWidth:0;enabled:drives.length>0;onClicked:lab.openProjectFolder(lab.state.path)}
+   Button{text:qsTranslate("MStorage", "Удалить проект");Layout.fillWidth:true;Layout.minimumWidth:0;enabled:drives.length>0&&!lab.busy;onClicked:win.confirmProjectDeletion(lab.state.path)}
    Button{text:qsTranslate("MStorage", "Настроить выбранный SSD");Layout.fillWidth:true;Layout.minimumWidth:0;enabled:drives.length>0;onClicked:tune.open()}
    ListView{Layout.fillWidth:true;Layout.minimumWidth:0;Layout.fillHeight:true;clip:true;model:root.drives;spacing:8
     delegate:Card{required property int index;required property var modelData;width:ListView.view.width;height:74;border.color:root.selected===index?"#50d6ce":"#2b4356"

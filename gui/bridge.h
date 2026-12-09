@@ -70,6 +70,7 @@ public:
     emit errorChanged();
   }
   Q_INVOKABLE bool canClose();
+  Q_INVOKABLE void openProjectFolder(QString path);
   Q_INVOKABLE void deleteProject(QString path);
   QVariantMap storage() const { return m_storage; }
   void refresh();

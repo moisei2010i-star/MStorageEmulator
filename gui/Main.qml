@@ -120,6 +120,8 @@ ApplicationWindow {
     Rectangle{Layout.fillWidth:true;height:1;color:"#293444";Layout.topMargin:12;Layout.bottomMargin:6}
     Button{text:qsTranslate("MStorage", "＋  Создать проект");Layout.fillWidth:true;onClicked:wizard.open()}
     Button{text:qsTranslate("MStorage", "Открыть проект…");Layout.fillWidth:true;onClicked:openFolder.open()}
+    Button{text:qsTranslate("MStorage", "Показать проект в папке");Layout.fillWidth:true;enabled:!!lab.state.path;onClicked:lab.openProjectFolder(lab.state.path)}
+    Button{text:qsTranslate("MStorage", "Удалить проект");Layout.fillWidth:true;enabled:!!lab.state.path&&!lab.busy;onClicked:win.confirmProjectDeletion(lab.state.path)}
     Muted{text:qsTranslate("MStorage", "ПРОЕКТЫ");Layout.topMargin:18;font.pixelSize:10}
     ScrollView {Layout.fillWidth:true;Layout.fillHeight:true;clip:true
      Column {width:parent.width;spacing:7
@@ -130,14 +132,14 @@ ApplicationWindow {
          Muted{text:qsTranslate("MStorage", "Локальный проект");font.pixelSize:10}
         }
         MouseArea{anchors.fill:parent;onClicked:{selected=0;checked=[];lab.openProject(modelData.path)}}
-        ToolButton{id:removeRecent;anchors.right:parent.right;anchors.verticalCenter:parent.verticalCenter;text:"×";onClicked:{deleteDialog.projectPath=modelData.path;deleteDialog.open()}}
+        ToolButton{id:removeRecent;anchors.right:parent.right;anchors.verticalCenter:parent.verticalCenter;text:"×";ToolTip.visible:hovered;ToolTip.text:qsTranslate("MStorage", "Удалить проект");onClicked:win.confirmProjectDeletion(modelData.path)}
        }
       }
      }
     }
     LanguagePicker{objectName:"hddLanguagePicker";Layout.fillWidth:true}
     Button{text:qsTranslate("MStorage", "Настройки интерфейса");Layout.fillWidth:true;onClicked:preferences.open()}
-    Muted{text:"v0.5.0 · Rust / Qt Quick\nWrite-through · ext4";lineHeight:1.5}
+    Muted{text:"v0.5.1 · Rust / Qt Quick\nWrite-through · ext4";lineHeight:1.5}
    }
   }
   ColumnLayout {
@@ -498,7 +500,24 @@ ApplicationWindow {
   }
  }
  Dialog{scale:win.section==="ssd"?win.ssdScale:win.uiScale;id:errorDialog;objectName:"mainErrorDialog";title:qsTranslate("MStorage", "Операция не выполнена");modal:true;parent:Overlay.overlay;popupType:Popup.Item;transformOrigin:Popup.TopLeft;x:(win.width-width*scale)/2;y:(win.height-height*scale)/2;margins:-1;width:660;standardButtons:Dialog.Ok;onAccepted:lab.clearError();contentItem:Label{text:win.localized(lab.error);wrapMode:Text.Wrap;color:"#ffb5bb"}}
- Dialog{scale:win.uiScale;id:deleteDialog;width:550;property string projectPath:"";title:qsTranslate("MStorage", "Переместить проект в корзину?");modal:true;parent:Overlay.overlay;popupType:Popup.Item;transformOrigin:Popup.TopLeft;x:(win.width-width*scale)/2;y:(win.height-height*scale)/2;margins:-1;standardButtons:Dialog.Cancel|Dialog.Ok;contentItem:Label{text:qsTranslate("MStorage", "Проект и образы будут перемещены в корзину KDE.\n")+deleteDialog.projectPath;color:"#dbe9f4"}onAccepted:lab.deleteProject(projectPath)}
+ function confirmProjectDeletion(path) {
+  deleteDialog.targetPath=path
+  deleteDialog.open()
+ }
+ Dialog {
+  id:deleteDialog;objectName:"deleteProjectDialog"
+  property string targetPath:""
+  scale:win.section==="ssd"?win.ssdScale:win.uiScale
+  width:550;title:qsTranslate("MStorage", "Переместить проект в корзину?")
+  modal:true;parent:Overlay.overlay;popupType:Popup.Item;transformOrigin:Popup.TopLeft
+  x:(win.width-width*scale)/2;y:(win.height-height*scale)/2;margins:-1
+  standardButtons:Dialog.Cancel|Dialog.Ok
+  contentItem:Label {
+   text:qsTranslate("MStorage", "Проект и его образы будут перемещены в корзину.")+"\n"+deleteDialog.targetPath
+   wrapMode:Text.WrapAnywhere;color:"#dbe9f4"
+  }
+  onAccepted:lab.deleteProject(deleteDialog.targetPath)
+ }
  Dialog{scale:win.uiScale;id:preferences;title:qsTranslate("MStorage", "Настройки интерфейса");modal:true;parent:Overlay.overlay;popupType:Popup.Item;transformOrigin:Popup.TopLeft;x:(win.width-width*scale)/2;y:(win.height-height*scale)/2;margins:-1;width:520;standardButtons:Dialog.Close;contentItem:ColumnLayout{spacing:16;
   Label{text:qsTranslate("MStorage", "Главное окно: ")+Math.round(win.uiScale*100)+"%";color:"#e3edf7"}
   Slider{Layout.fillWidth:true;from:0.65;to:1.6;stepSize:0.05;value:win.uiScale;onMoved:win.uiScale=value}
