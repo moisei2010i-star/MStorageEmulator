@@ -89,8 +89,8 @@ ApplicationWindow {
  component Panel: Rectangle {color:"#131e2a";radius:12;border.color:"#243344"}
  component Metric: Panel {
   property string caption:"";property string value:"";property color accent:"#e4edf6"
-  Layout.fillWidth:true;Layout.preferredHeight:83
-  Column {anchors.fill:parent;anchors.margins:14;spacing:7
+  Layout.fillWidth:true;Layout.preferredHeight:68
+  Column {anchors.fill:parent;anchors.margins:10;spacing:4
    Muted{text:parent.parent.caption;font.pixelSize:11}
    Label{text:parent.parent.value;color:parent.parent.accent;font.pixelSize:21;font.weight:Font.DemiBold}
   }
@@ -130,22 +130,25 @@ ApplicationWindow {
   anchors.fill:parent;spacing:0
   Rectangle {
    Layout.preferredWidth:218;Layout.fillHeight:true;color:"#101925"
-   ColumnLayout {anchors.fill:parent;anchors.margins:20;spacing:14
+   ColumnLayout {anchors.fill:parent;anchors.margins:12;spacing:6
     Rectangle {width:38;height:38;radius:10;color:"#1a4947";Label{anchors.centerIn:parent;text:"M";color:"#55e5cb";font.pixelSize:24;font.bold:true}}
     Label{text:"MStorageEmulator";color:"#e4edf6";font.pixelSize:17;font.weight:Font.Bold;lineHeight:1.2}
     Muted{text:qsTranslate("MStorage", "Эмулятор HDD и SSD");font.pixelSize:9}
     RowLayout{Layout.fillWidth:true;Button{text:"HDD";checkable:true;checked:true;Layout.fillWidth:true}Button{text:"SSD · NAND";Layout.fillWidth:true;onClicked:win.switchSection("ssd")}}
-    Rectangle{Layout.fillWidth:true;height:1;color:"#293444";Layout.topMargin:12;Layout.bottomMargin:6}
+    Rectangle{Layout.fillWidth:true;height:1;color:"#293444";Layout.topMargin:3;Layout.bottomMargin:2}
     Button{text:qsTranslate("MStorage", "＋  Создать проект");Layout.fillWidth:true;onClicked:wizard.open()}
     Button{text:qsTranslate("MStorage", "Открыть проект…");Layout.fillWidth:true;onClicked:openFolder.open()}
     Button{text:qsTranslate("MStorage", "Показать проект в папке");Layout.fillWidth:true;enabled:!!lab.state.path;onClicked:lab.openProjectFolder(lab.state.path)}
     Button{text:qsTranslate("MStorage", "Удалить проект");Layout.fillWidth:true;enabled:!!lab.state.path&&!lab.busy;onClicked:win.confirmProjectDeletion(lab.state.path)}
-    Muted{text:qsTranslate("MStorage", "ПРОЕКТЫ");Layout.topMargin:18;font.pixelSize:10}
-    ScrollView {Layout.fillWidth:true;Layout.fillHeight:true;clip:true
-     Column {width:parent.width;spacing:7
+    Muted{text:qsTranslate("MStorage", "ПРОЕКТЫ");Layout.topMargin:5;font.pixelSize:10}
+    ScrollView {
+     id:projectScroll
+     Layout.fillWidth:true;Layout.fillHeight:true;clip:true
+     contentWidth:availableWidth;rightPadding:effectiveScrollBarWidth
+     Column {width:projectScroll.contentWidth;spacing:4
       Repeater{model:lab.projects
-       Rectangle {required property var modelData;width:176;height:60;radius:7;color:lab.state.path===modelData.path?"#203b42":"#162330"
-        Column{anchors.left:parent.left;anchors.right:removeRecent.left;anchors.leftMargin:10;anchors.verticalCenter:parent.verticalCenter;spacing:3
+       Rectangle {required property var modelData;width:parent.width;height:46;radius:7;color:lab.state.path===modelData.path?"#203b42":"#162330"
+        Column{anchors.left:parent.left;anchors.right:removeRecent.left;anchors.leftMargin:10;anchors.verticalCenter:parent.verticalCenter;spacing:1
          Label{width:parent.width;text:modelData.name;elide:Text.ElideRight;color:"#dce9f4"}
          Muted{text:qsTranslate("MStorage", "Локальный проект");font.pixelSize:10}
         }
@@ -157,11 +160,11 @@ ApplicationWindow {
     }
     LanguagePicker{objectName:"hddLanguagePicker";Layout.fillWidth:true}
     Button{text:qsTranslate("MStorage", "Настройки интерфейса");Layout.fillWidth:true;onClicked:preferences.open()}
-    Muted{text:"v0.5.2 · Rust / Qt Quick\nWrite-through · ext4";lineHeight:1.5}
+    Muted{text:"v0.5.3 · Rust / Qt Quick\nWrite-through · ext4";lineHeight:1.5}
    }
   }
   ColumnLayout {
-   Layout.fillWidth:true;Layout.fillHeight:true;Layout.margins:16;spacing:10
+   Layout.fillWidth:true;Layout.fillHeight:true;Layout.margins:10;spacing:6
    ColumnLayout {Layout.fillWidth:true
     ColumnLayout {spacing:4
      Heading{text:opened?(manifest.name||"MStorageEmulator"):qsTranslate("MStorage", "Эмуляция HDD");font.pixelSize:25}
@@ -181,21 +184,21 @@ ApplicationWindow {
     }
    }
    Panel {visible:!opened;Layout.fillWidth:true;Layout.fillHeight:true
-    ColumnLayout{anchors.centerIn:parent;spacing:20
+    ColumnLayout{anchors.centerIn:parent;spacing:12
      Label{text:"◎";font.pixelSize:100;color:"#45d5bd";Layout.alignment:Qt.AlignHCenter}
      Heading{text:qsTranslate("MStorage", "Создайте свой первый накопитель");Layout.alignment:Qt.AlignHCenter}
      Muted{text:qsTranslate("MStorage", "Линейная каретка, настоящие сектора и файлы ext4.\nДо ")+lab.maxDisks+qsTranslate("MStorage", " HDD с RAID 0 (лимит mdadm 1.2).");horizontalAlignment:Text.AlignHCenter;lineHeight:1.6;Layout.alignment:Qt.AlignHCenter}
      Button{text:qsTranslate("MStorage", "Создать проект");Layout.alignment:Qt.AlignHCenter;onClicked:wizard.open()}
     }
    }
-   RowLayout {visible:opened;Layout.fillWidth:true;spacing:12
+   RowLayout {visible:opened;Layout.fillWidth:true;spacing:8
     Metric{caption:qsTranslate("MStorage", "ЧТЕНИЕ");value:hist.length?speed(hist[hist.length-1].read):"0";accent:"#69bfff"}
     Metric{caption:qsTranslate("MStorage", "ЗАПИСЬ");value:hist.length?speed(hist[hist.length-1].write):"0";accent:"#ffb35b"}
     Metric{caption:qsTranslate("MStorage", "IOPS / ОЧЕРЕДЬ");value:(hist.length?hist[hist.length-1].iops.toFixed(0):"0")+" / "+queues()}
     Metric{caption:qsTranslate("MStorage", "ЗАДЕРЖКА AVG / MAX");value:(average()*1000).toFixed(1)+" / "+(maximum()*1000).toFixed(1)+" ms"}
    }
-   RowLayout {visible:opened;Layout.fillWidth:true;Layout.fillHeight:true;spacing:16
-    ColumnLayout {Layout.fillWidth:true;Layout.fillHeight:true;spacing:10
+   RowLayout {visible:opened;Layout.fillWidth:true;Layout.fillHeight:true;spacing:10
+    ColumnLayout {Layout.fillWidth:true;Layout.fillHeight:true;spacing:6
      RowLayout{Layout.fillWidth:true
       Muted{text:qsTranslate("MStorage", "НАКОПИТЕЛИ  /  ")+active()+qsTranslate("MStorage", " АКТИВНЫХ");font.pixelSize:11}
       Item{Layout.fillWidth:true}
@@ -207,7 +210,7 @@ ApplicationWindow {
       Button{text:lab.filesystemBusy?qsTranslate("MStorage", "Обновляется…"):qsTranslate("MStorage", "Обновить");enabled:!lab.filesystemBusy&&!lab.busy;onClicked:lab.refreshFilesystemMap()}
      }
      Muted{visible:win.healthMap;text:qsTranslate("MStorage", "Здоровье поверхности: зелёный — здоровые записи, краснее — сильнее повреждение, 100% — ошибка I/O.");Layout.fillWidth:true;wrapMode:Text.Wrap}
-     Flow{Layout.fillWidth:true;Layout.preferredHeight:childrenRect.height;spacing:12
+     Flow{Layout.fillWidth:true;Layout.preferredHeight:childrenRect.height;spacing:8
       CheckBox{text:qsTranslate("MStorage", "Тепловая карта");checked:win.heatEnabled;onToggled:win.heatEnabled=checked}
       ComboBox{width:120;enabled:win.heatEnabled;model:[qsTranslate("MStorage", "2 секунды"),qsTranslate("MStorage", "5 секунд"),qsTranslate("MStorage", "10 секунд"),qsTranslate("MStorage", "30 секунд")];currentIndex:2;onActivated:win.heatSeconds=[2,5,10,30][currentIndex]}
       Label{text:qsTranslate("MStorage", "● Чтение");color:"#53b9ff";height:40;verticalAlignment:Text.AlignVCenter}
@@ -253,8 +256,8 @@ ApplicationWindow {
      }
     }
     Panel {visible:workspace.width>1200;Layout.preferredWidth:280;Layout.fillHeight:true
-     ScrollView{anchors.fill:parent;anchors.margins:18;clip:true
-      ColumnLayout{width:parent.width;spacing:14
+     ScrollView{anchors.fill:parent;anchors.margins:12;clip:true
+      ColumnLayout{width:parent.width;spacing:8
        Heading{text:"HDD "+String(selected+1).padStart(2,"0")}
        Muted{text:qsTranslate("MStorage", "Головок: ")+(cfg.heads||1)+qsTranslate("MStorage", " · повреждённых секторов: ")+((current.health||{}).busy?"…":((current.health||{}).bad||0))}
        Muted{text:qsTranslate("MStorage", "Ошибок I/O: ")+(current.errors||0)+qsTranslate("MStorage", " · повторных проходов: ")+(current.retries||0)+qsTranslate("MStorage", "\nРост износа: ")+(cfg.wear_enabled?qsTranslate("MStorage", "включён"):qsTranslate("MStorage", "выключен"));lineHeight:1.5}
@@ -280,8 +283,8 @@ ApplicationWindow {
      }
     }
    }
-   Panel {visible:opened&&win.showGraphs&&workspace.height>=700;Layout.fillWidth:true;Layout.preferredHeight:130
-    ColumnLayout{anchors.fill:parent;anchors.margins:14;spacing:8
+   Panel {visible:opened&&win.showGraphs&&workspace.height>=700;Layout.fillWidth:true;Layout.preferredHeight:118
+    ColumnLayout{anchors.fill:parent;anchors.margins:10;spacing:4
      RowLayout{Layout.fillWidth:true
       Muted{text:qsTranslate("MStorage", "ПРОПУСКНАЯ СПОСОБНОСТЬ · 60 СЕКУНД");font.pixelSize:10}
       Item{Layout.fillWidth:true}

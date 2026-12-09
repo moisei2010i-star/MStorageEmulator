@@ -6,6 +6,13 @@
 
 - Consolidated English and Russian usage instructions and added the Alpha parameter reference, engineering notes, screenshots and measurements.
 
+## 0.5.3
+
+**Interface space optimization / Оптимизация пространства в интерфейсе**
+
+- Reduced spacing in the project sidebar, HDD controls and SSD workspace.
+- Fit more projects and drive rows on screen at the same interface scale.
+
 ## 0.5.2
 
 - Added an English and Russian setup window to the single-file Linux package.

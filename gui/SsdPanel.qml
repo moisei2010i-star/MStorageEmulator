@@ -113,9 +113,9 @@ if(r._id!==selected||Number(r._first)!==first||r._pages!==pageMode||r._count!==m
  component Field:ColumnLayout{property string caption:"";property alias text:input.text;Layout.fillWidth:true;Layout.minimumWidth:0;Caption{text:parent.caption}TextField{id:input;Layout.fillWidth:true;Layout.minimumWidth:0;selectByMouse:true}}
  component Card:Rectangle{color:"#142230";radius:8;border.color:"#2b4356"}
  RowLayout{
-  anchors.fill:parent;anchors.margins:16;spacing:14
+  anchors.fill:parent;anchors.margins:10;spacing:8
   ColumnLayout{
-   visible:!root.mapExpanded;Layout.preferredWidth:260;Layout.minimumWidth:260;Layout.maximumWidth:260;Layout.fillHeight:true
+   spacing:4;visible:!root.mapExpanded;Layout.preferredWidth:260;Layout.minimumWidth:260;Layout.maximumWidth:260;Layout.fillHeight:true
    Label{text:"SSD · NAND";color:"#50d6ce";font.pixelSize:22;font.bold:true}
    RowLayout{Button{text:"HDD";onClicked:root.requestHdd()}Button{text:"SSD · NAND";checkable:true;checked:true}}
    LanguagePicker{objectName:"ssdLanguagePicker";Layout.fillWidth:true}
@@ -127,9 +127,9 @@ if(r._id!==selected||Number(r._first)!==first||r._pages!==pageMode||r._count!==m
    Button{text:qsTranslate("MStorage", "Показать проект в папке");Layout.fillWidth:true;Layout.minimumWidth:0;enabled:drives.length>0;onClicked:lab.openProjectFolder(lab.state.path)}
    Button{text:qsTranslate("MStorage", "Удалить проект");Layout.fillWidth:true;Layout.minimumWidth:0;enabled:drives.length>0&&!lab.busy;onClicked:win.confirmProjectDeletion(lab.state.path)}
    Button{text:qsTranslate("MStorage", "Настроить выбранный SSD");Layout.fillWidth:true;Layout.minimumWidth:0;enabled:drives.length>0;onClicked:tune.open()}
-   ListView{Layout.fillWidth:true;Layout.minimumWidth:0;Layout.fillHeight:true;clip:true;model:root.drives;spacing:8
-    delegate:Card{required property int index;required property var modelData;width:ListView.view.width;height:74;border.color:root.selected===index?"#50d6ce":"#2b4356"
-     Column{anchors.fill:parent;anchors.margins:10;spacing:5;Label{text:"SSD "+(index+1)+" · "+(modelData.config.nand||"");color:"#e0edf7"}Caption{text:root.fmt(modelData.config.capacity)+" · "+root.phase(modelData.phase)}}
+   ListView{Layout.fillWidth:true;Layout.minimumWidth:0;Layout.fillHeight:true;clip:true;model:root.drives;spacing:4
+    delegate:Card{required property int index;required property var modelData;width:ListView.view.width;height:56;border.color:root.selected===index?"#50d6ce":"#2b4356"
+     Column{anchors.fill:parent;anchors.margins:7;spacing:3;Label{text:"SSD "+(index+1)+" · "+(modelData.config.nand||"");color:"#e0edf7"}Caption{text:root.fmt(modelData.config.capacity)+" · "+root.phase(modelData.phase)}}
      MouseArea{anchors.fill:parent;onClicked:root.selected=index}
     }
    }
@@ -138,7 +138,7 @@ if(r._id!==selected||Number(r._first)!==first||r._pages!==pageMode||r._count!==m
    Caption{Layout.fillWidth:true;Layout.minimumWidth:0;text:qsTranslate("MStorage", "Контроллер v0.5: FIFO, одна команда на SSD. Каналы NAND параллельны внутри команды. DRAM/SLC-кэш и другие FTL ещё не реализованы.")}
   }
   ColumnLayout{
-   Layout.fillWidth:true;Layout.fillHeight:true;spacing:10
+   Layout.fillWidth:true;Layout.fillHeight:true;spacing:6
    Label{visible:!root.mapExpanded;text:drives.length?(lab.state.manifest.name||qsTranslate("MStorage", "SSD-проект")):qsTranslate("MStorage", "Эмуляция SSD");color:"#e3edf7";font.pixelSize:24}
    Flow{visible:!root.mapExpanded;Layout.fillWidth:true;Layout.preferredHeight:childrenRect.height;spacing:8
     Button{text:qsTranslate("MStorage", "Подключить к Linux");enabled:drives.length>0&&!lab.busy&&!disk.connected;onClicked:connectDialog.open()}
