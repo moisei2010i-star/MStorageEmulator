@@ -130,7 +130,7 @@ Development tools are unnecessary when running the portable release.
 - [Drive parameters](docs/PARAMETERS.md) and [full preset catalog](docs/PRESET-CATALOG.md)
 - [Architecture and equations](docs/ENGINEERING.md)
 - [Test environment and compatibility](docs/TESTING.md), [performance measurements](docs/PERFORMANCE.md) and [troubleshooting](docs/TROUBLESHOOTING.md)
-- [Third-party notices review](docs/THIRD-PARTY-REVIEW.md), [changelog](CHANGELOG.md) and [contributing](CONTRIBUTING.md)
+- [Third-party licenses](docs/THIRD-PARTY-LICENSES.md), [changelog](CHANGELOG.md) and [contributing](CONTRIBUTING.md)
 
 ## Русский
 
@@ -254,4 +254,4 @@ util-linux. Программный RAID 0 требует `mdadm`, создани
 - [Справочник параметров](docs/PARAMETERS.md) и [полный каталог пресетов](docs/PRESET-CATALOG.md)
 - [Архитектура и формулы](docs/ENGINEERING.md)
 - [Тестовая среда и совместимость](docs/TESTING.md), [замеры ресурсов](docs/PERFORMANCE.md) и [известные проблемы](docs/TROUBLESHOOTING.md)
-- [Сторонние компоненты](docs/THIRD-PARTY-REVIEW.md), [изменения](CHANGELOG.md) и [правила участия](CONTRIBUTING.md)
+- [Лицензии сторонних компонентов](docs/THIRD-PARTY-LICENSES.md), [изменения](CHANGELOG.md) и [правила участия](CONTRIBUTING.md)
