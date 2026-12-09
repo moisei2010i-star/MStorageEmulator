@@ -157,7 +157,7 @@ ApplicationWindow {
     }
     LanguagePicker{objectName:"hddLanguagePicker";Layout.fillWidth:true}
     Button{text:qsTranslate("MStorage", "Настройки интерфейса");Layout.fillWidth:true;onClicked:preferences.open()}
-    Muted{text:"v0.5.1 · Rust / Qt Quick\nWrite-through · ext4";lineHeight:1.5}
+    Muted{text:"v0.5.2 · Rust / Qt Quick\nWrite-through · ext4";lineHeight:1.5}
    }
   }
   ColumnLayout {

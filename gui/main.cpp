@@ -30,7 +30,7 @@ int main(int argc, char **argv) {
   app.setApplicationName("Mechanical Storage Lab 0.5");
   app.setOrganizationName("MechanicalStorageLab05");
   app.setApplicationDisplayName("MStorageEmulator");
-  app.setApplicationVersion("0.5.1");
+  app.setApplicationVersion("0.5.2");
   app.setDesktopFileName("MStorageEmulator");
   QQuickStyle::setStyle("Basic");
   qmlRegisterType<SectorView>("MechanicalLab", 1, 0, "SectorView");

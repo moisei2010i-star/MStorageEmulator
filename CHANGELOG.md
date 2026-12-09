@@ -6,6 +6,12 @@
 
 - Consolidated English and Russian usage instructions and added the Alpha parameter reference, engineering notes, screenshots and measurements.
 
+## 0.5.2
+
+- Added an English and Russian setup window to the single-file Linux package.
+- Added user-local installation and updates with a desktop launcher.
+- Added portable launch with an optional separate data folder alongside the application.
+
 ## 0.5.1
 
 - Fixed project deletion when the confirmation dialog passed the creation wizard's path instead of the selected project path.

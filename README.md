@@ -26,16 +26,24 @@ geometry, timing and workload affect its behavior.
    and select the release you want. Under **Assets**, download the Linux x86_64
    application ending in `.run` and its matching `.run.sha256` file from the
    same release. Save both files in the same folder.
-2. Open a Bash terminal in that folder. Paste the commands below. When prompted,
-   enter the exact application filename, including `.run`. If your release
-   lists commands with the exact filenames, you can use those instead.
+2. **Graphical setup (0.5.2 and later).** In your file manager, mark the
+   `.run` executable in its file properties and open it. Choose English
+   or Russian, then install or update for your user, or run in portable mode.
+   Installation adds a desktop entry and keeps existing projects and settings.
+3. **Terminal.** Open Bash in the download folder. Run the command below and
+   enter the exact filename, including `.run`. It verifies SHA-256, marks the
+   file executable and starts the portable app.
 
 ```bash
 read -r -p 'Application filename (including .run): ' app && sha256sum -c -- "$app.sha256" && chmod +x -- "$app" && "./$app"
 ```
 
-The last two commands run only if the checksum passes. If verification fails,
-download both files again from the same release.
+With a setup-capable package, use `"./$app" --setup` in the same terminal to
+open the installer window, or `"./$app" --install` to install or update
+without the window. If checksum verification fails, download both files
+again from the same release. See [Linux packaging](packaging/README.md)
+for portable data and launchers that read desktop entries, including those
+used with Niri.
 
 ### System requirements
 
@@ -149,16 +157,25 @@ MStorageEmulator — приложение для Linux, с которым мож
    и выберите нужный выпуск. В разделе **Assets** скачайте приложение для
    Linux x86_64 с расширением `.run` и соответствующий файл `.run.sha256`
    из того же выпуска. Сохраните оба файла в одну папку.
-2. Откройте терминал Bash в этой папке и вставьте команды ниже. Когда появится
-   запрос, введите точное имя приложения вместе с `.run`. Если в описании
-   выпуска есть команды с точными именами файлов, можно использовать их.
+2. **Графический установщик (начиная с 0.5.2).** В свойствах файла
+   `.run` разрешите выполнение и откройте его. Выберите русский или
+   английский язык, затем установку, обновление или переносимый запуск.
+   Установка добавляет ярлык для текущего пользователя и сохраняет проекты
+   и настройки.
+3. **Через терминал.** Откройте Bash в папке загрузки. Выполните команду
+   ниже и введите точное имя файла с расширением `.run`. Команда проверит
+   SHA‑256, выдаст разрешение на выполнение и запустит переносимую программу.
 
 ```bash
 read -r -p 'Имя файла приложения (включая .run): ' app && sha256sum -c -- "$app.sha256" && chmod +x -- "$app" && "./$app"
 ```
 
-Приложение запустится только после успешной проверки. Если проверка не
-прошла, скачайте оба файла заново из одного выпуска.
+В том же терминале команда `"./$app" --setup` откроет окно установки,
+а `"./$app" --install` выполнит установку или обновление без окна. Эти
+параметры доступны в выпусках с установщиком. Если проверка SHA‑256 не
+прошла, скачайте оба файла из одного выпуска. В разделе
+[«Упаковка для Linux»](packaging/README.md) описаны переносимые данные и
+запуск через меню с поддержкой `.desktop`, в том числе в Niri.
 
 ### Системные требования
 
