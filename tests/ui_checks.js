@@ -59,7 +59,7 @@ function stage(n) {
         var path = lab.projectRoot() + "/delete-check-" + Date.now();
         var config = lab.defaults();
         config.capacity = 64 * 1048576;
-        require(lab.createProject(path, "Disposable deletion check", 1, false, 65536, config),
+        require(lab.createProject(path, "Disposable deletion check", 1, false, 64, config),
                 "Deletion fixture failed: " + lab.error);
         window.confirmProjectDeletion(path);
         require(ui.deleteProjectDialog.targetPath === path, "Confirmation lost the project path");
