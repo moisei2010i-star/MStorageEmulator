@@ -1,0 +1,19 @@
+MStorageEmulator 0.5.0-alpha — third-party notices
+
+This distribution bundles dynamically linked Qt 6.8.3 libraries, QML modules,
+platform plugins and translations from the Qt Project's Linux x86_64 SDK.
+Qt licensing information: https://www.qt.io/licensing/open-source-lgpl-obligations
+Corresponding module source archives are included under sources/qt/.
+License texts and component notices are available under notices/qt/ and in
+the original source archives. They include the bundled third-party components
+used by Qt. Qt upstream source: https://download.qt.io/archive/qt/6.8/6.8.3/submodules/
+
+The Qt SDK includes ICU 73.2. Its license is in notices/qt/ICU-73.2-LICENSE.txt.
+ICU upstream: https://github.com/unicode-org/icu/releases/tag/release-73-2
+
+Rust dependency notices are in notices/rust/. The exact versions of these
+dependencies are recorded in Cargo.lock in the source repository.
+
+To inspect the Qt sources or replace compatible Qt shared libraries, run the
+release file with --extract NEW_DIRECTORY, then launch NEW_DIRECTORY/bin/MStorageEmulator.
+The host supplies glibc, SQLite, the graphics drivers and desktop libraries.

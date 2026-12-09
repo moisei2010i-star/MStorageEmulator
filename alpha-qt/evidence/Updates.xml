@@ -1,0 +1,2175 @@
+<Updates>
+ <ApplicationName>{AnyApplication}</ApplicationName>
+ <ApplicationVersion>1.0.0</ApplicationVersion>
+ <Checksum>true</Checksum>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qt3d</Name>
+  <DisplayName>Qt 3D</DisplayName>
+  <Description>Qt 3D Prebuilt Components for Qt 6.8.3. Qt 3D provides functionality for near-realtime simulation systems with support for 2D and 3D rendering in both Qt C++ and Qt Quick applications.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <Script>installscript.qs</Script>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qt3d, qt.qt6.683.examples.qt3d</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>672788aed4b2f9aa1f68c18928e5481ce1392bf3</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qt3d.debug_information</Name>
+  <DisplayName>Qt 3D debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qt3d</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qt3d, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>e613e245f8956d20b8134fae7a49794f242c3cb2</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qt3d.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt 3D module debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qt3d</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qt3d, qt.qt6.683.addons.qt3d.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qt3d-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="110717869" OS="Any" UncompressedSize="541294488"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qt3d-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>605c5c2ec6719fd3e925a8d679bd3bdba6ec8474</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qt3d.linux_gcc_64</Name>
+  <DisplayName>Qt 3D module for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qt3d, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qt3d-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="3393779" OS="Any" UncompressedSize="20704575"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qt3d-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>0d10f51b7926fcf1b76aafdcf825c1d96d52eeb3</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qt5compat</Name>
+  <DisplayName>Qt 5 Compatibility module</DisplayName>
+  <Description>Qt 5 Compatibility module Prebuilt Components for Qt 6.8.3. Qt 5 Compatibility module allows to continue using some dedicated functionality which has been removed in Qt 6.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <Dependencies>qt.qt6.683.doc.qt5compat, qt.qt6.683.examples.qt5compat, qt.qt6.683.addons.qtshadertools</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>efa792d32afd1f66ed56796336af6d038f62aae9</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qt5compat.debug_information</Name>
+  <DisplayName>Qt 5 Compatibility module debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qt5compat</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qt5compat, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>5acc434d58e6b78e0660daa0e863b02c3253d2aa</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qt5compat.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt 5 Compatibility module debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qt5compat</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qt5compat, qt.qt6.683.addons.qt5compat.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qt5compat-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="5230075" OS="Any" UncompressedSize="27400616"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qt5compat-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>383e3e28630b8b8e74e9e3a5420c4b663b3a9251</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qt5compat.linux_gcc_64</Name>
+  <DisplayName>Qt 5 Compatibility module for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qt5compat, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qt5compat-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="505235" OS="Any" UncompressedSize="2564318"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qt5compat-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>d31dc8c5019b1ed5bc55e0dac7da08f0414e507b</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtcharts</Name>
+  <DisplayName>Qt Charts</DisplayName>
+  <Description>The Qt Charts API lets you easily create interactive and dynamic 2D charts using C++ and/or Qt Quick.&lt;br>&lt;br>This component is available under commercial licenses from The Qt Company, or under GPL v3. For open source use, please note the additional requirements compared to LGPL v3.&lt;br>&lt;br></Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtcharts, qt.qt6.683.examples.qtcharts</Dependencies>
+  <AutoDependOn/>
+  <Script>installscript.qs</Script>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>c51a6f0c398ee002e4d1719bd6f23c5928c8df56</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtcharts.debug_information</Name>
+  <DisplayName>Qt Charts debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtcharts</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtcharts, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>0e1f99c74391a7d8b231b4fa07c760c7792ba6ba</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtcharts.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Charts debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtcharts</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtcharts, qt.qt6.683.addons.qtcharts.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtcharts-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="17672465" OS="Any" UncompressedSize="89351040"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtcharts-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>3a86c0dbac71d6be6f778727aff25a6d3ec80c36</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtcharts.linux_gcc_64</Name>
+  <DisplayName>Qt Charts for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtcharts, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtcharts-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="776639" OS="Any" UncompressedSize="5312936"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtcharts-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>b33b1b0ee2ec6df8c78cffadfb7781275e4d17cb</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtconnectivity</Name>
+  <DisplayName>Qt Connectivity</DisplayName>
+  <Description>This component includes two Qt modules. The two modules provide access to Bluetooth and NFC hardware.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtbluetooth, qt.qt6.683.doc.qtnfc, qt.qt6.683.examples.qtconnectivity</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>cd2e65de77ca77c58a42ce288a95fb071bf784f5</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtconnectivity.debug_information</Name>
+  <DisplayName>Qt Connectivity debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtconnectivity</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtconnectivity, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>603c3667a7d40ae53b88140642531e8adf4fe44f</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtconnectivity.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Connectivity debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtconnectivity</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtconnectivity, qt.qt6.683.addons.qtconnectivity.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtconnectivity-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="12671895" OS="Any" UncompressedSize="61709592"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtconnectivity-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>982cfec725d0ba88d6d04a6f928eaafb942d71f1</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtconnectivity.linux_gcc_64</Name>
+  <DisplayName>Qt Connectivity for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtconnectivity, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtconnectivity-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="527734" OS="Any" UncompressedSize="2599071"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtconnectivity-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>6f1125efe129632619377700fe8ae14e8124207f</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtdatavis3d</Name>
+  <DisplayName>Qt Data Visualization</DisplayName>
+  <Description>Qt Data Visualization is a module which provides a way to visualize data in 3D. There are C++ classes and QML types for displaying bar graphs, scatter graphs, surface graphs and ways of manipulating the 3D scene. In addition, the graphs are fully customizable with different themes.&lt;br>&lt;br>This component is available under commercial licenses from The Qt Company, or under GPL v3. For open source use, please note the additional requirements compared to LGPL v3.&lt;br>&lt;br></Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtdatavis3d, qt.qt6.683.examples.qtdatavis3d</Dependencies>
+  <AutoDependOn/>
+  <Script>installscript.qs</Script>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>3457aad9d55b6f91c55a44579aa11e9715d81892</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtdatavis3d.debug_information</Name>
+  <DisplayName>Qt Data Visualization debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtdatavis3d</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtdatavis3d, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>4b9fb805766c6cd219471d72f6fb6e0af0801d85</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtdatavis3d.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Data Visualization debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtdatavis3d</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtdatavis3d, qt.qt6.683.addons.qtdatavis3d.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtdatavis3d-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="10014563" OS="Any" UncompressedSize="48788624"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtdatavis3d-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>4937cb5b60479cd87d00e7134fe1b10198e0e652</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtdatavis3d.linux_gcc_64</Name>
+  <DisplayName>Qt Data Visualization for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtdatavis3d, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtdatavis3d-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="607880" OS="Any" UncompressedSize="3727426"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtdatavis3d-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>a8608863b3d63e5422f1889df42738d3d1c76d64</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtgraphs</Name>
+  <DisplayName>Qt Graphs</DisplayName>
+  <Description>Qt Graphs is a module which provides a way to visualize data in 3D. There are C++ classes and QML types for displaying bar graphs, scatter graphs, surface graphs and ways of manipulating the 3D scene. In addition, the graphs are fully customizable with different themes.&lt;br>&lt;br>This component is available under commercial licenses from The Qt Company, or under GPL v3. For open source use, please note the additional requirements compared to LGPL v3.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <Script>installscript.qs</Script>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtgraphs, qt.qt6.683.examples.qtgraphs</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>fb01fe55323672ffa37ef96b922b64f5f9f62698</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtgraphs.debug_information</Name>
+  <DisplayName>Qt Graphs debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtgraphs</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtgraphs, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>9888868bf68ca8a7f85f4ed5520c0d792148ec7a</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtgraphs.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Graphs debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtgraphs</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtgraphs, qt.qt6.683.addons.qtgraphs.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtgraphs-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="16218323" OS="Any" UncompressedSize="72603016"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtgraphs-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>8d2e8a279cbdf09b9ef8481a94f097bf67415998</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtgraphs.linux_gcc_64</Name>
+  <DisplayName>Qt Graphs for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtgraphs, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtgraphs-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="780457" OS="Any" UncompressedSize="4746437"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtgraphs-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>c912a94d15c44d9469d57a0c1d70ad3ade9a67f7</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtgrpc</Name>
+  <DisplayName>Qt Protobuf and Qt GRPC</DisplayName>
+  <Description>QtGrpc contains the two modules QtProtobuf and QtGrpc:&lt;br>QtProtobuf provides a generator which can be used to generate Qt-based classes from messages defined in .proto files.&lt;br>QtGrpc provides support for generating Qt-based clients and servers based on service description in .proto files, as well as communicating with gRPC services using QtProtobuf messages.&lt;br>&lt;br>This component is available under commercial licenses from The Qt Company, or under GPL v3. For open source use, please note the additional requirements compared to LGPL v3.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <Script>installscript.qs</Script>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtgrpc, qt.qt6.683.examples.qtgrpc</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>791d0f5e76ca950833b2fee50f4d3d7401d77234</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtgrpc.debug_information</Name>
+  <DisplayName>Qt Protobuf and Qt GRPC debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtgrpc</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtgrpc, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>b9c4a0476430a50a1d2bb77e930df4d99a6a7c79</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtgrpc.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Protobuf and Qt GRPC debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtgrpc</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtgrpc, qt.qt6.683.addons.qtgrpc.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtgrpc-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="23871798" OS="Any" UncompressedSize="132493584"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtgrpc-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>2155182d48fd8e8b5bac35aa7fdbc38858bb376f</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtgrpc.linux_gcc_64</Name>
+  <DisplayName>Qt Protobuf and Qt GRPC for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtgrpc, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtgrpc-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="1299445" OS="Any" UncompressedSize="9490888"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtgrpc-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>6c429880ece93ea7c1d13aa2fa21950bf40a9643</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qthttpserver</Name>
+  <DisplayName>Qt HTTP Server</DisplayName>
+  <Description>Qt HTTP Server supports building an HTTP server into an application.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <Script>installscript.qs</Script>
+  <Dependencies>qt.qt6.683.doc.qthttpserver, qt.qt6.683.examples.qthttpserver, qt.qt6.683.addons.qtwebsockets</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>8ed135e20d3171e795c46696307f8a189e4820f0</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qthttpserver.debug_information</Name>
+  <DisplayName>Qt HTTP Server debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qthttpserver</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qthttpserver, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>dc83e47839d10fd22973ab446cca521f0bf1c2f0</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qthttpserver.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt HTTP Server debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qthttpserver</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qthttpserver, qt.qt6.683.addons.qthttpserver.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qthttpserver-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="1687658" OS="Any" UncompressedSize="7413224"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qthttpserver-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>6bed6dbd4e0b80b23ee513d943ff719e381e7a63</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qthttpserver.linux_gcc_64</Name>
+  <DisplayName>Qt HTTP Server for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qthttpserver, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qthttpserver-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="88176" OS="Any" UncompressedSize="401855"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qthttpserver-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>67489e4237085116a8e6b29606ebd0f0a2b509be</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtimageformats</Name>
+  <DisplayName>Qt Image Formats</DisplayName>
+  <Description>The Qt Image Formats  provides optional support for other image file formats. The core Qt Gui library by default supports reading and writing image files of the most common file formats: PNG, JPEG, BMP, GIF and a few more.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtimageformats</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>f7d31b9c15cf2cd89fc98f171c0a8a55f0ffb12e</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtimageformats.debug_information</Name>
+  <DisplayName>Qt Image Formats debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtimageformats</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtimageformats, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>faf8078335e9e9c29527ffa56ef0e58570c93b3f</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtimageformats.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Image Formats debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtimageformats</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtimageformats, qt.qt6.683.addons.qtimageformats.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtimageformats-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="2422248" OS="Any" UncompressedSize="12135976"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtimageformats-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>bfb40d4b4a2cae69653a0c6b526354d0580dc74c</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtimageformats.linux_gcc_64</Name>
+  <DisplayName>Qt Image Formats for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtimageformats, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtimageformats-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="419934" OS="Any" UncompressedSize="1573496"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtimageformats-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>3d7a1d1accb40f901369c77845a78c407e0ca0cc</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtlanguageserver</Name>
+  <DisplayName>Qt Language Server</DisplayName>
+  <Description>An implementation of the language server protocol, including JsonRPC.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtlanguageserver</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>74a19fd4613b7b56731b8c9d358bbe317a1b2775</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtlanguageserver.linux_gcc_64</Name>
+  <DisplayName>Qt Language Server for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtlanguageserver, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtlanguageserver-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="10096736" OS="Any" UncompressedSize="108059767"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtlanguageserver-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>c06bfbf61f95f67cdf87427b9a8ff30e10a64658</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtlocation</Name>
+  <DisplayName>Qt Location (TP)</DisplayName>
+  <Description>Qt Location (TP).&lt;br>&lt;br>The release of Qt Location with Qt 6.8.3 is a Technology Preview.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtlocation, qt.qt6.683.examples.qtlocation</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>48d068d9599ca1a30af64d51261926bb569b3938</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtlocation.debug_information</Name>
+  <DisplayName>Qt Location debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtlocation</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtlocation, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>f758c42e4ad1c368efb398b983273c1ae1cef0c5</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtlocation.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Location debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtlocation</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtlocation, qt.qt6.683.addons.qtlocation.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtlocation-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="18582258" OS="Any" UncompressedSize="84603872"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtlocation-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>d61912699e2b229d81c2c9699b17008cfa87b7a4</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtlocation.linux_gcc_64</Name>
+  <DisplayName>Qt Location for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtlocation, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtlocation-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="670473" OS="Any" UncompressedSize="4051540"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtlocation-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>4e05fc64d00f6a3fc1ac5cf0f7ee1f41ffd3d3ba</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtlottie</Name>
+  <DisplayName>Qt Lottie Animation</DisplayName>
+  <Description>Qt Lottie Animation provides a QML API for rendering graphics and animations that are exported in JSON format by the Bodymovin plugin for Adobe After Effects.&lt;br>&lt;br>This component is available under commercial licenses from The Qt Company, or under GPL v3. For open source use, please note the additional requirements compared to LGPL v3.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtlottie</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>dd7a352a3fabd438167385c8a77d0c653abe3ec7</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtlottie.debug_information</Name>
+  <DisplayName>Qt Lottie Animation debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtlottie</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtlottie, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>21a53c91b1a1548289ec3d3c952a005dc739ed99</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtlottie.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Lottie Animation debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtlottie</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtlottie, qt.qt6.683.addons.qtlottie.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtlottie-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="3999925" OS="Any" UncompressedSize="20199200"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtlottie-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>5f17e228ab5cb3e660073d9ce4c5f2b3fb135983</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtlottie.linux_gcc_64</Name>
+  <DisplayName>Qt Lottie Animation for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtlottie, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtlottie-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="145901" OS="Any" UncompressedSize="686123"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtlottie-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>4a855109d47efe01cfaacfe4a9cee39ecc96ad41</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtmultimedia</Name>
+  <DisplayName>Qt Multimedia</DisplayName>
+  <Description>Qt Multimedia provides a rich set of QML types and C++ classes to handle multimedia content.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtmultimedia, qt.qt6.683.examples.qtmultimedia</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>724ad907558559625a2f4eb4d75a38385b1feac7</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtmultimedia.debug_information</Name>
+  <DisplayName>Qt Multimedia debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtmultimedia</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtmultimedia, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>86cf5bfa1b685e4401a829b2986fd7b5a906e6ad</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtmultimedia.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Multimedia debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtmultimedia</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtmultimedia, qt.qt6.683.addons.qtmultimedia.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtmultimedia-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="26916258" OS="Any" UncompressedSize="124286784"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtmultimedia-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>bc1f49420f7dea9a5f828ebd89647cc5a05aa7af</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtmultimedia.linux_gcc_64</Name>
+  <DisplayName>Qt Multimedia for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtmultimedia, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtmultimedia-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="33739588" OS="Any" UncompressedSize="248290236"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtmultimedia-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>4fa0136801e4e4e7209d4f88faac6941ac8652a2</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtnetworkauth</Name>
+  <DisplayName>Qt Network Authorization</DisplayName>
+  <Description>Qt Network Authorization provides a set of APIs that enable Qt applications to obtain limited access to online accounts and HTTP services without exposing users' passwords.&lt;br>&lt;br>This component is available under commercial licenses from The Qt Company, or under GPL v3. For open source use, please note the additional requirements compared to LGPL v3.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtnetworkauth, qt.qt6.683.examples.qtnetworkauth</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>bbfde89764c30e4ee2f63dbfd21d38c85a3810a3</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtnetworkauth.debug_information</Name>
+  <DisplayName>Qt Network Authorization debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtnetworkauth</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtnetworkauth, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>c9b3cf0270a8258be9327f0d0af1dd20d760572a</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtnetworkauth.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Network Authorization debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtnetworkauth</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtnetworkauth, qt.qt6.683.addons.qtnetworkauth.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtnetworkauth-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="1668520" OS="Any" UncompressedSize="7520632"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtnetworkauth-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>93b17c1f424dbec8ff9963d6dabba60a1fb18635</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtnetworkauth.linux_gcc_64</Name>
+  <DisplayName>Qt Network Authorization for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtnetworkauth, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtnetworkauth-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="88485" OS="Any" UncompressedSize="436307"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtnetworkauth-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>0b04a0daa1216f3ca967cc2774908446c86d468f</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtpositioning</Name>
+  <DisplayName>Qt Positioning</DisplayName>
+  <Description>The Qt Positioning API provides positioning information via QML and C++ interfaces.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtpositioning, qt.qt6.683.examples.qtpositioning</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>341059caec54f1cb2463ba78e37164a87e8a3822</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtpositioning.debug_information</Name>
+  <DisplayName>Qt Positioning debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtpositioning</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtpositioning, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>54fe89bce1c360898c525b8b3cc6a8c60fb95990</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtpositioning.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Positioning debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtpositioning</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtpositioning, qt.qt6.683.addons.qtpositioning.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtpositioning-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="8112719" OS="Any" UncompressedSize="38536488"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtpositioning-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>520e2fc5357997df0954d28e69a2c32b2ff90f00</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtpositioning.linux_gcc_64</Name>
+  <DisplayName>Qt Positioning for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtpositioning, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtpositioning-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="393242" OS="Any" UncompressedSize="2246243"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtpositioning-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>cdf429af4ba9856d289d6954acd4a8a695af988a</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquick3d</Name>
+  <DisplayName>Qt Quick 3D</DisplayName>
+  <Description>Qt Quick 3D provides high-level 3D API for Qt Quick.&lt;br>&lt;br>This component is available under commercial licenses from The Qt Company, or under GPL v3. For open source use, please note the additional requirements compared to LGPL v3.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <Dependencies>qt.qt6.683.doc.qtquick3d, qt.qt6.683.examples.qtquick3d, qt.qt6.683.addons.qtshadertools, qt.qt6.683.addons.qtquicktimeline</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>17f035f7c9b04de089081bf5277bb982c654e15f</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquick3d.debug_information</Name>
+  <DisplayName>Qt Quick 3D debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtquick3d</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtquick3d, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>a5e497a4eed7b18f6090533f419755bd6e6299d1</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquick3d.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Quick 3D debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtquick3d</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtquick3d, qt.qt6.683.addons.qtquick3d.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtquick3d-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="95434260" OS="Any" UncompressedSize="456979856"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtquick3d-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>02000567d99a6e09c64098831fa243cdde4b3662</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquick3d.linux_gcc_64</Name>
+  <DisplayName>Qt Quick 3D for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtquick3d, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtquick3d-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="20712826" OS="Any" UncompressedSize="185221113"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtquick3d-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>f3e03b1a7e3c1198885e8f4ffbb3f69da591b599</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquick3dphysics</Name>
+  <DisplayName>Qt Quick 3D Physics</DisplayName>
+  <Description>Qt Quick 3D Physics provides a high-level QML module adding physical simulation capabilities to Qt Quick 3D.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <Dependencies>qt.qt6.683.doc.qtquick3dphysics, qt.qt6.683.examples.qtquick3dphysics</Dependencies>
+  <Script>installscript.qs</Script>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>b485d783b0e9f99c5bded4fd8fb89f452715a6b9</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquick3dphysics.debug_information</Name>
+  <DisplayName>Quick 3D Physics debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtquick3dphysics</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtquick3dphysics, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>1c2e7a03be8ad9a5a4d83632fbc93503819c9a2d</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquick3dphysics.debug_information.linux_gcc_64</Name>
+  <DisplayName>Quick 3D Physics debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtquick3dphysics</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtquick3dphysics, qt.qt6.683.addons.qtquick3dphysics.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtquick3dphysics-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="27951437" OS="Any" UncompressedSize="139437008"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtquick3dphysics-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>5ce0dffdbb26ca6cf32726b2cb3d041958f7c9cc</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquick3dphysics.linux_gcc_64</Name>
+  <DisplayName>Qt Quick 3D Physics for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtquick3dphysics, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtquick3dphysics-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="42849230" OS="Any" UncompressedSize="390973100"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtquick3dphysics-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>3af34090ada6db7d2416cf7b3bd069bbab3e1a8c</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquickeffectmaker</Name>
+  <DisplayName>Qt Quick Effect Maker</DisplayName>
+  <Description>Qt Quick Effect Maker (QQEM) for creating and editing custom shader effects.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtquickeffectmaker, qt.qt6.683.examples.qtquickeffectmaker</Dependencies>
+  <AutoDependOn/>
+  <Script>installscript.qs</Script>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>9165aab5fa24a9836a5d06c0d08d6649c556d0d1</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquickeffectmaker.debug_information</Name>
+  <DisplayName>Qt Effect Makers debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtquickeffectmaker</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtquickeffectmaker, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>e48319296d5203e3ca6d202b8a000f05c6342327</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquickeffectmaker.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Effect Makers debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtquickeffectmaker</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtquickeffectmaker, qt.qt6.683.addons.qtquickeffectmaker.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtquickeffectmaker-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="5011825" OS="Any" UncompressedSize="22331096"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtquickeffectmaker-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>462bc95f58094727c7c2bed756c97fb1eed33d0e</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquickeffectmaker.linux_gcc_64</Name>
+  <DisplayName>Qt Quick Effect Maker for 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtquickeffectmaker, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtquickeffectmaker-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="3913904" OS="Any" UncompressedSize="5155844"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtquickeffectmaker-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>243b50055f624c4c92f9ba800483b282b084b589</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquicktimeline</Name>
+  <DisplayName>Qt Quick Timeline</DisplayName>
+  <Description>The Qt Quick Timeline module enables keyframe-based animations and parameterization. It takes a tooling-friendly approach, and is therefore directly supported by Qt Design Studio and Qt Quick Designer that contain a timeline editor for creating keyframe based animations.&lt;br>&lt;br>This component is available under commercial licenses from The Qt Company, or under GPL v3. For open source use, please note the additional requirements compared to LGPL v3.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <Dependencies>qt.qt6.683.doc.qtquicktimeline</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>faceab5dba84982a5d3e6b466df88e9c65e9cb34</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquicktimeline.debug_information</Name>
+  <DisplayName>Qt Quick Timeline debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtquicktimeline</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtquicktimeline, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>0ca0e42ff240b2c709d2657d52022b2bfb8fbc20</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquicktimeline.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Quick Timeline debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtquicktimeline</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtquicktimeline, qt.qt6.683.addons.qtquicktimeline.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtquicktimeline-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="3419638" OS="Any" UncompressedSize="15022128"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtquicktimeline-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>df6c3e7c544ac5f576988614e97e28e6f95ef48f</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtquicktimeline.linux_gcc_64</Name>
+  <DisplayName>Qt Quick Timeline for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtquicktimeline, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtquicktimeline-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="75550" OS="Any" UncompressedSize="499935"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtquicktimeline-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>5593c371e13e9525fd671e59be21fcd33ba3fa3a</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtremoteobjects</Name>
+  <DisplayName>Qt Remote Objects</DisplayName>
+  <Description>Qt Remote Objects is an add-on library that provides an easy way to share Qt APIs between processes/devices.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtremoteobjects, qt.qt6.683.examples.qtremoteobjects</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>6c4913d8e7357e06224ac808d1000587ebc9c63f</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtremoteobjects.debug_information</Name>
+  <DisplayName>Qt Remote Objects debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtremoteobjects</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtremoteobjects, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>eae76e0db5734f26a5509c501450bb4004cd19e7</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtremoteobjects.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Remote Objects debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtremoteobjects</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtremoteobjects, qt.qt6.683.addons.qtremoteobjects.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtremoteobjects-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="7465964" OS="Any" UncompressedSize="38079584"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtremoteobjects-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>57e11ded57e50a29ac79d6168975086b0041ceb5</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtremoteobjects.linux_gcc_64</Name>
+  <DisplayName>Qt Remote Objects for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtremoteobjects, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtremoteobjects-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="452798" OS="Any" UncompressedSize="2121192"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtremoteobjects-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>acb114b7cedbf7a578fa76dd64676ea937507fc8</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtscxml</Name>
+  <DisplayName>Qt State Machines</DisplayName>
+  <Description>The Qt State Machines package provides API's and execution models that can be used to effectively embed the elements and semantics of statecharts in Qt applications. For advanced use cases the state machines can even be created from State Chart XML (SCXML) files.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtscxml, qt.qt6.683.examples.qtscxml</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>6ac84fbef981623dccd2c65dc46b1b278ea5d3ce</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtscxml.debug_information</Name>
+  <DisplayName>Qt State Machine debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtscxml</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtscxml, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>930c88c23c3961b1ac27c3f08b3c241b992d68d1</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtscxml.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt State Machine debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtscxml</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtscxml, qt.qt6.683.addons.qtscxml.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtscxml-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="11117435" OS="Any" UncompressedSize="53016440"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtscxml-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>0c6c264e44aeab0924470ea54cf53408b1cbd5f1</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtscxml.linux_gcc_64</Name>
+  <DisplayName>Qt State Machine for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtscxml, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtscxml-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="503717" OS="Any" UncompressedSize="2966641"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtscxml-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>eaffb6ee7824748a216935b00ee3903995d3ff6e</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtsensors</Name>
+  <DisplayName>Qt Sensors</DisplayName>
+  <Description>Qt Sensors provides classes for reading sensor data.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtsensors, qt.qt6.683.examples.qtsensors</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>ba1f7c445afe193ab7585f57e6c212ef6e2e6bc4</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtsensors.debug_information</Name>
+  <DisplayName>Qt Sensors debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtsensors</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtsensors, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>4fda56c1b08af4db4e021198cc88f71e4c509a8d</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtsensors.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Sensors debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtsensors</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtsensors, qt.qt6.683.addons.qtsensors.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtsensors-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="4693137" OS="Any" UncompressedSize="27008224"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtsensors-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>df9da92f85e1c17cc26234e3055741a7cc9a6ac8</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtsensors.linux_gcc_64</Name>
+  <DisplayName>Qt Sensors for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtsensors, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtsensors-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="195098" OS="Any" UncompressedSize="1488028"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtsensors-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>2a3c4bad20ae802dcb411145b2a0c65cb8bb80d3</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtserialbus</Name>
+  <DisplayName>Qt Serial Bus</DisplayName>
+  <Description>The Qt Serial Bus API provides classes and functions to access the various industrial serial buses and protocols, such as CAN, ModBus, and others.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtserialbus, qt.qt6.683.examples.qtserialbus</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>5714517b1bbbec2f887babde108689b0a965fe47</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtserialbus.debug_information</Name>
+  <DisplayName>Qt Serial Bus debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtserialbus</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtserialbus, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>cc5807710e289a3cb4490ca2d7e6595463b7c6ba</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtserialbus.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Serial Bus debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtserialbus</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtserialbus, qt.qt6.683.addons.qtserialbus.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtserialbus-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="5585765" OS="Any" UncompressedSize="26752064"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtserialbus-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>a359e500eca0cd298616f954518b7a96d918497c</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtserialbus.linux_gcc_64</Name>
+  <DisplayName>Qt SerialBus for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtserialbus, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtserialbus-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="275502" OS="Any" UncompressedSize="1418329"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtserialbus-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>8df9ee87b8d8e05f6c34162ce0f2f59f85dd297c</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtserialport</Name>
+  <DisplayName>Qt Serial Port</DisplayName>
+  <Description>Qt Serial Port provides the basic functionality, which includes configuring, I/O operations, getting and setting the control signals of the RS-232 pinouts.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtserialport, qt.qt6.683.examples.qtserialport</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>17f83057ffbf3941d9cf300c40902e9110823739</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtserialport.debug_information</Name>
+  <DisplayName>Qt Serial Port debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtserialport</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtserialport, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>0bd238b71679732d1f8f8c00c5d9fc5da878bc4f</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtserialport.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Serial Port debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtserialport</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtserialport, qt.qt6.683.addons.qtserialport.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtserialport-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="829656" OS="Any" UncompressedSize="3660728"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtserialport-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>5156e868f6485e8f6c0e205046fcb9463657b75e</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtserialport.linux_gcc_64</Name>
+  <DisplayName>Qt SerialPort for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtserialport, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtserialport-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="60628" OS="Any" UncompressedSize="294696"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtserialport-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>da54b815eb70b78ec3342899274b5042b556972b</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtshadertools</Name>
+  <DisplayName>Qt Shader Tools</DisplayName>
+  <Description>Qt Shader conditioning tool Prebuilt Components for Qt 6.8.3.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <Dependencies>qt.qt6.683.doc.qtshadertools</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>3f11089eb7ae5ad6cdf65556d0456069f718506c</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtshadertools.debug_information</Name>
+  <DisplayName>Qt Shader Tools debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtshadertools</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtshadertools, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>9e7f22f8f97a67b676f5ee4eb8d775b513e0d944</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtshadertools.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Shader Tools debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtshadertools</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtshadertools, qt.qt6.683.addons.qtshadertools.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtshadertools-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="17878963" OS="Any" UncompressedSize="98457488"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtshadertools-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>095e67bdf06eae37a13ceaf718c0b94885b18574</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtshadertools.linux_gcc_64</Name>
+  <DisplayName>Qt Shader Tools for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtshadertools, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtshadertools-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="1558757" OS="Any" UncompressedSize="5659540"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtshadertools-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>4e08b69fc6c8c3aeeb3730ed5b661d942738ae93</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtspeech</Name>
+  <DisplayName>Qt Speech</DisplayName>
+  <Description>The Qt Speech module allows using text to speech engines</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <Dependencies>qt.qt6.683.doc.qtspeech, qt.qt6.683.examples.qtspeech</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>58d91f2386a920e88db09e074fc9d7b399f6eb05</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtspeech.debug_information</Name>
+  <DisplayName>Qt Speech debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtspeech</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtspeech, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>395846b9efc2405cbe33e0036d399a363b518a1e</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtspeech.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Speech debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtspeech</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtspeech, qt.qt6.683.addons.qtspeech.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtspeech-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="2238579" OS="Any" UncompressedSize="10653488"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtspeech-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>55ace1a3c4c27d9dba985afb39687f2abddabc92</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtspeech.linux_gcc_64</Name>
+  <DisplayName>Qt Speech for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtspeech, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtspeech-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="103728" OS="Any" UncompressedSize="603859"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtspeech-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>5149937ccb4d807a1d6214aca172fd1dbcb55957</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtvirtualkeyboard</Name>
+  <DisplayName>Qt Virtual Keyboard</DisplayName>
+  <Description>The Qt Virtual Keyboard is a Qt Quick virtual keyboard that you can plug in to your platform or application. You can extend it with your ownlayouts and styles.&lt;br>&lt;br>This component is available under commercial licenses from The Qt Company, or under GPL v3. For open source use, please note the additional requirements compared to LGPL v3.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtvirtualkeyboard, qt.qt6.683.examples.qtvirtualkeyboard</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>15d5e815a6fb16475e965bc13e3e7babf94d3313</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtvirtualkeyboard.debug_information</Name>
+  <DisplayName>Qt Virtual Keyboard debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtvirtualkeyboard</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtvirtualkeyboard, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>cc5732669635067e322c40fc2712be7b9ac05318</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtvirtualkeyboard.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Virtual Keyboard debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtvirtualkeyboard</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtvirtualkeyboard, qt.qt6.683.addons.qtvirtualkeyboard.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtvirtualkeyboard-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="11062593" OS="Any" UncompressedSize="62647656"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtvirtualkeyboard-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>381c8afe073d54bb5a0e8c07d58b1158ffc2f9e4</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtvirtualkeyboard.linux_gcc_64</Name>
+  <DisplayName>Qt Virtual Keyboard for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtvirtualkeyboard, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtvirtualkeyboard-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="2260220" OS="Any" UncompressedSize="6560135"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtvirtualkeyboard-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>45e2070c25ff20a1c741b5bca253fbece2415613</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwaylandcompositor</Name>
+  <DisplayName>Qt Wayland Compositor</DisplayName>
+  <Description>The Qt Wayland Compositor is a module for building a display server using the Wayland protocol in C++ or QML.&lt;br>&lt;br>This component is available under commercial licenses from The Qt Company, or under GPL v3. For open source use, please note the additional requirements compared to LGPL v3.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <Dependencies>qt.qt6.683.doc.qtwaylandcompositor, qt.qt6.683.examples.qtwaylandcompositor</Dependencies>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Replaces>qt.qt6.683.qtwaylandcompositor</Replaces>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>d60b0ab2c4f4a72532326f1a8d8431c08800d472</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwaylandcompositor.debug_information</Name>
+  <DisplayName>Qt Wayland debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtwaylandcompositor</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtwaylandcompositor, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>6c3c69dfacc9e5c8f620e9dc16e1e930f17c79ee</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwaylandcompositor.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt Wayland debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtwaylandcompositor</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtwaylandcompositor, qt.qt6.683.addons.qtwaylandcompositor.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtwayland-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="30126976" OS="Any" UncompressedSize="151947840"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtwayland-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>06251e415cacf28ba5828f8867a52b49b7690198</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwaylandcompositor.linux_gcc_64</Name>
+  <DisplayName>Qt Wayland Compositor for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtwaylandcompositor, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <Replaces>qt.qt6.683.qtwaylandcompositor.linux_gcc_64</Replaces>
+  <DownloadableArchives>qtwayland-compositor-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="655212" OS="Any" UncompressedSize="4808939"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtwayland-compositor-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>44455f3def8fe3bc6ebfc9d1194789014e9e4070</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwebchannel</Name>
+  <DisplayName>Qt WebChannel</DisplayName>
+  <Description>Qt WebChannel enables peer-to-peer communication between a server (QML/C++ application) and a client (HTML/JavaScript or QML application). It is supported out of the box by Qt WebEngine. In addition it can work on all browsers that support WebSockets, enabling Qt WebChannel clients to run in any JavaScript environment (including QML). This requires the implementation of a custom transport based on Qt WebSockets.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtwebchannel, qt.qt6.683.examples.qtwebchannel</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>ce7f70611604782e1d9f66f79fe8a479195fec4a</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwebchannel.debug_information</Name>
+  <DisplayName>Qt WebChannel debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtwebchannel</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtwebchannel, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>cee82ab00d44f8e4daec4c803c5054502e436403</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwebchannel.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt WebChannel debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtwebchannel</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtwebchannel, qt.qt6.683.addons.qtwebchannel.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtwebchannel-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="1645138" OS="Any" UncompressedSize="7659048"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtwebchannel-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>c175b462059f688a10cff09842bafe93b6e22295</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwebchannel.linux_gcc_64</Name>
+  <DisplayName>Qt WebChannel for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtwebchannel, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtwebchannel-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="119805" OS="Any" UncompressedSize="575075"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtwebchannel-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>b79c541ce8fd68612c108e804042b822d306f327</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwebsockets</Name>
+  <DisplayName>Qt WebSockets</DisplayName>
+  <Description>WebSocket is a web-based protocol designed to enable two-way communication between a client application and a remote host. It enables the two entities to send data back and forth if the initial handshake succeeds. WebSocket is the solution for applications that struggle to get real-time data feeds with less network latency and minimum data exchange.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtwebsockets, qt.qt6.683.examples.qtwebsockets</Dependencies>
+  <AutoDependOn/>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>5f43830d7ba19f0bb7e08ec56e9207e593df05f6</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwebsockets.debug_information</Name>
+  <DisplayName>Qt WebSockets debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtwebsockets</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtwebsockets, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>951a19bb3a36d7cb52ac87f8e15966fd7eda9f90</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwebsockets.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt WebSockets debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtwebsockets</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtwebsockets, qt.qt6.683.addons.qtwebsockets.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtwebsockets-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="2090968" OS="Any" UncompressedSize="9351648"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtwebsockets-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>b1350277a272677e501556664860e35bd0dc329f</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwebsockets.linux_gcc_64</Name>
+  <DisplayName>Qt WebSockets for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtwebsockets, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtwebsockets-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="104342" OS="Any" UncompressedSize="546481"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtwebsockets-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>ab84987497cc4e73a9c07dae9ef5149c9d0f25e9</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwebview</Name>
+  <DisplayName>Qt WebView</DisplayName>
+  <Description>Qt WebView provides a way to display web content in a QML application without necessarily including a full web browser stack by using native APIs where it makes sense. This is useful on mobile platforms such as Android, iOS, and UWP (Universal Windows Platform); especially on iOS, where policy dictates that all web content is displayed using the operating system's web view. On Windows, Linux, and macOS, Qt WebView depends on the Qt WebEngine module to render content.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.doc.qtwebview, qt.qt6.683.examples.qtwebview</Dependencies>
+  <AutoDependOn/>
+  <Script>installscript.qs</Script>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>b16f1b4f695557462a696009b7d6f399ce3eb195</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwebview.debug_information</Name>
+  <DisplayName>Qt WebView debug information</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtwebview</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtwebview, qt.qt6.683.debug_info</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>92baab4b7ee7552ee8b65b625cff454c08a161b2</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwebview.debug_information.linux_gcc_64</Name>
+  <DisplayName>Qt WebView debug information for GCC 64-bit</DisplayName>
+  <Description/>
+  <Version>6.8.3-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <SortingPriority/>
+  <Dependencies>qt.qt6.683.addons.qtwebview</Dependencies>
+  <AutoDependOn>qt.qt6.683.addons.qtwebview, qt.qt6.683.addons.qtwebview.debug_information, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Virtual>true</Virtual>
+  <DownloadableArchives>qtwebview-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="1939826" OS="Any" UncompressedSize="8808072"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtwebview-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>d6b7b819994bc448d3a887addf62d8892ee4fe40</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.addons.qtwebview.linux_gcc_64</Name>
+  <DisplayName>Qt WebView for Linux 64</DisplayName>
+  <Description/>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.addons.qtwebview, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority/>
+  <DownloadableArchives>qtwebview-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="79670" OS="Any" UncompressedSize="566650"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtwebview-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>c5383cb4916a419dd2c550d7409ca41cc8b28b18</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.debug_info</Name>
+  <DisplayName>Qt Debug Information Files</DisplayName>
+  <Description>Qt 6.8.3 debug information files. Requires selection of target binary like gcc or MSVC.</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Default>false</Default>
+  <Script>installscript.qs</Script>
+  <AutoDependOn/>
+  <SortingPriority>2</SortingPriority>
+  <DownloadableArchives/>
+  <UpdateFile CompressedSize="0" OS="Any" UncompressedSize="0"/>
+  <SHA1>4371d5f985f51df9f6ea71b45780370447a68bc2</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.debug_info.linux_gcc_64</Name>
+  <DisplayName>Desktop 64 Debug Information Files</DisplayName>
+  <Description>Qt 6.8.3 Desktop 64 Debug Information Files</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <AutoDependOn>qt.qt6.683.debug_info, qt.qt6.683.linux_gcc_64</AutoDependOn>
+  <Dependencies>qt.qt6.683.linux_gcc_64</Dependencies>
+  <Virtual>true</Virtual>
+  <SortingPriority>2</SortingPriority>
+  <DownloadableArchives>qtbase-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z, qtsvg-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z, qtdeclarative-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z, qttools-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="813815281" OS="Any" UncompressedSize="3988641856"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtbase-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtsvg-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtdeclarative-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qttools-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64-debug-symbols.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>bb97bf5a21abb80cf5a717dbb56437ab8c50c3e8</SHA1>
+ </PackageUpdate>
+ <PackageUpdate>
+  <Name>qt.qt6.683.linux_gcc_64</Name>
+  <DisplayName>Desktop</DisplayName>
+  <Description>Qt 6.8.3 Prebuilt Components for Desktop 64</Description>
+  <Version>6.8.3-0-202503201345</Version>
+  <ReleaseDate>2025-03-20</ReleaseDate>
+  <Dependencies>qt.tools.qtcreator, qt.qt6.683.doc, qt.qt6.683.examples</Dependencies>
+  <AutoDependOn/>
+  <Default>false</Default>
+  <Script>installscript.qs</Script>
+  <SortingPriority>700</SortingPriority>
+  <DownloadableArchives>qtbase-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z, qtsvg-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z, qtdeclarative-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z, qttools-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z, qttranslations-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z, qtwayland-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z, icu-linux-Rhel8.6-x86_64.7z</DownloadableArchives>
+  <UpdateFile CompressedSize="202102995" OS="Any" UncompressedSize="1593496119"/>
+  <Operations>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtbase-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtsvg-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtdeclarative-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qttools-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qttranslations-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64</Argument>
+    <Argument>qtwayland-Linux-RHEL_8_10-GCC-Linux-RHEL_8_10-X86_64.7z</Argument>
+   </Operation>
+   <Operation name="Extract">
+    <Argument>@TargetDir@/6.8.3/gcc_64/lib</Argument>
+    <Argument>icu-linux-Rhel8.6-x86_64.7z</Argument>
+   </Operation>
+  </Operations>
+  <SHA1>1f5ad952d60f696104ec5e729765f788ce1ee7be</SHA1>
+ </PackageUpdate>
+ <SHA1>9f2e6ebaac5af48b13ffff3351b0b3c16ae91aeb</SHA1>
+ <MetadataName>2025-03-20-1406_meta.7z</MetadataName>
+</Updates>
