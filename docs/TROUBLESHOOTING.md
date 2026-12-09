@@ -1,11 +1,11 @@
 # Troubleshooting & known issues
 
-| Symptom or constraint | Cause and affected scope | Safe response | Alpha status |
+| Symptom or constraint | Cause and affected scope | Safe response | Status |
 | --- | --- | --- | --- |
 | English labels include awkward or mixed-language text | Catalog coverage and local Linux diagnostic strings vary. Observed in English captions and status text. | Use the in-app Russian selector if helpful. Include the specific text and screen in a report. | Open |
 | Different SSD names behave alike | The catalog contains 47 names for 42 distinct modeled configurations. | Compare the fields and profile notes before selecting. | Documented |
 | X11 fails to initialize the Qt platform plugin | Missing host XCB/XKB libraries can prevent launch. | Use the applicable desktop libraries or the Wayland session. Read the launcher's dependency output. | Host-dependent |
-| NBD attachment, ext4 or RAID cannot find a system command | The Alpha helper expects certain binaries in `/usr/bin`. Some distributions use `/usr/sbin`. | Use local image/simulation mode on affected hosts. Report the missing path and distro. | Open portability issue |
+| NBD attachment, ext4 or RAID cannot find a system command | The helper expects certain binaries in `/usr/bin`. Some distributions use `/usr/sbin`. | Use local image/simulation mode on affected hosts. Report the missing path and distro. | Open portability issue |
 | No ext4 allocation map | Requires a supported ext4 image or supported RAID 0 mapping. Written history is independent of the filesystem. | Use the written-sector map or a supported ext4 layout. | Documented |
 | RAID 0 shown as disconnected | The project can describe an array before Linux attaches it. | Treat aggregate raw capacity as preliminary. The mounted filesystem and usable capacity need actual OS attachment. | Expected |
 | SSD temperature differs from laptop telemetry | The NAND/controller values are calculated virtual temperatures. | Compare model runs with the same thermal inputs. Use host tools for physical telemetry. | Expected |
@@ -22,4 +22,4 @@
 | Extra heads do not yield proportional throughput | Shared spindle, request ordering and conflicts limit scheduling; more workers and GUI work use CPU | Parallel independent work may improve, but ordered writes and synchronous storage constrain scaling | Compare equal queue depth and vary one setting at a time | Multihead regression passed. The resource scenario changed both device count and view, so it cannot isolate the effect of heads. |
 | Extremely wide timing range allows implausible devices | Educational validation bounds are broader than commercial designs | Accepted values are useful for controlled experiments and may produce long waits or unrealistic timing | Begin with presets and change one parameter per experiment | 100,000 RPM and 1 B/s head processing passed HDD validation without executing those configurations. |
 
-The audit left the application code unchanged. Issues listed here are candidates for later fixes.
+For reports, include the application version, distribution and the smallest virtual project that reproduces the problem.

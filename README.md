@@ -1,12 +1,20 @@
 # MStorageEmulator
 
-**MOISEI** · **v0.5.0-alpha** · **Alpha** · **Linux x86_64**
+**MOISEI** · **Alpha development status**
 
-MStorageEmulator is a desktop emulator for virtual hard disks and NAND SSDs.
-Build a drive from a preset or your own parameters, inspect how it handles
-data, and optionally present the virtual device to Linux through NBD.
+![Platform: Linux](https://img.shields.io/badge/platform-Linux-334155)
+![Architecture: x86-64](https://img.shields.io/badge/architecture-x86--64-334155)
+![Interface: English and Russian](https://img.shields.io/badge/interface-EN%20%2F%20RU-0f766e)
+![Technologies: Rust, C++ and Qt Quick](https://img.shields.io/badge/built%20with-Rust%20%2F%20C%2B%2B%20%2F%20Qt%20Quick-1d4ed8)
 
-[EN] [English](#english) | [RU] [Русский](#русский) · [Download v0.5.0-alpha](https://github.com/moisei2010i-star/MStorageEmulator/releases/tag/v0.5.0-alpha)
+MStorageEmulator is a Linux desktop application for exploring how virtual
+hard disk drives (HDDs) and solid-state drives (SSDs) store and access data.
+Build a drive from a preset or your own parameters, then inspect how
+geometry, timing and workload affect its behavior.
+
+[EN] [English](#english) | [RU] [Русский](#русский) · [Download](https://github.com/moisei2010i-star/MStorageEmulator/releases) · [Documentation](docs/ENGINEERING.md) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/moisei2010i-star/MStorageEmulator/issues/new/choose)
+
+![HDD dashboard with two heads per drive and a throughput chart](docs/screenshots/hdd-dashboard.png)
 
 ## English
 
@@ -14,26 +22,41 @@ data, and optionally present the virtual device to Linux through NBD.
 
 ### Download and first launch
 
-Download the [application](https://github.com/moisei2010i-star/MStorageEmulator/releases/download/v0.5.0-alpha/MStorageEmulator-v0.5.0-alpha-linux-x86_64.run) and its [SHA-256 file](https://github.com/moisei2010i-star/MStorageEmulator/releases/download/v0.5.0-alpha/MStorageEmulator-v0.5.0-alpha-linux-x86_64.run.sha256) from the
-[Alpha release](https://github.com/moisei2010i-star/MStorageEmulator/releases/tag/v0.5.0-alpha)
-into the same directory. With GitHub's current private visibility, access to the repository is required. Then run:
+1. Open [Releases](https://github.com/moisei2010i-star/MStorageEmulator/releases)
+   and select the release you want. Under **Assets**, download the Linux x86_64
+   application ending in `.run` and its matching `.run.sha256` file from the
+   same release. Save both files in the same folder.
+2. Open a Bash terminal in that folder. Paste the commands below. When prompted,
+   enter the exact application filename, including `.run`. If your release
+   lists commands with the exact filenames, you can use those instead.
 
 ```bash
-sha256sum -c MStorageEmulator-v0.5.0-alpha-linux-x86_64.run.sha256
-chmod +x MStorageEmulator-v0.5.0-alpha-linux-x86_64.run
-./MStorageEmulator-v0.5.0-alpha-linux-x86_64.run
+read -r -p 'Application filename (including .run): ' app && sha256sum -c -- "$app.sha256" && chmod +x -- "$app" && "./$app"
 ```
 
-Continue only if the checksum reports `OK`. The portable launcher extracts
-its runtime into a private temporary directory and runs as your desktop user.
-It includes Qt and the emulator. The host needs Linux x86_64, glibc 2.35 or
-later, SQLite, Bash, tar/gzip and working Wayland or X11 libraries and graphics
-drivers. If the temporary filesystem disallows execution, set
+The last two commands run only if the checksum passes. If verification fails,
+download both files again from the same release.
+
+### System requirements
+
+The portable launcher includes Qt and the emulator and runs as your desktop
+user. It needs Linux x86_64, glibc 2.35 or later, SQLite, Bash, GNU core utilities
+including `sha256sum`, tar/gzip and working Wayland or X11 libraries and
+graphics drivers. Minimal X11 installations may also need the XCB cursor and
+XKB runtime libraries and, on Debian 12, `libxcb-shape0`. If the temporary filesystem disallows execution, set
 `MSTORAGE_RUNTIME_DIR` to an existing writable directory that permits it.
 
-Choose **English** or **Русский** in either workspace. Create an HDD or SSD
-project in a new directory, start with one small drive, and open the sector
-or NAND view. You can inspect the models before connecting a Linux device.
+### Create your first drive
+
+1. Choose **English** or **Русский** in either workspace, then open the HDD or
+   SSD project wizard. Pick a new project folder and start with one small drive.
+2. Choose a preset and review its capacity and timing fields. Set the HDD
+   geometry or the SSD's NAND flash page and erase-block layout before
+   creating it. You can change supported timing and wear settings later.
+3. Open the sector or NAND view to inspect addresses and written data. Compare
+   settings with the same workload so changes in throughput, latency or
+   activity are easier to interpret. Local inspection is available before
+   connecting a virtual device to Linux.
 
 ### Updates, projects and removal
 
@@ -54,20 +77,24 @@ the original project copy when testing a release with a different data format.
 
 ### What the emulator models
 
-| Area | Available in v0.5.0-alpha |
+| Area | Features |
 | --- | --- |
-| HDD | Platter geometry, LBA-to-sector mapping, spindle ramps, seeks and settle time. Up to eight independently scheduled heads per disk, a request queue and optional read cache. Writes persist to sparse images. |
+| HDD | Platter geometry, logical block address (LBA) mapping, spindle ramps, seeks and settle time. Up to eight independently scheduled heads per disk, a request queue and optional read cache. Writes persist to sparse images. |
 | HDD views | Rotating platters and head positions, exact sector inspection, a read/write heat map, write history, health and a supported ext4 allocation map. A separate monitor shows multiple drives. |
-| SSD | File-backed NAND with page-level FTL, out-of-place writes, partial-page updates, TRIM, on-demand garbage collection and simulated erase wear. One host command per SSD is active at a time; channels can overlap within a command. |
-| SSD views | Inspect pages, erase blocks, channel activity, wear and modeled temperatures. The controller and NAND thermal values come from the RC model. |
-| Projects and RAID | Create, reopen and configure virtual drives. Multiple-drive projects can use Linux software RAID 0. RAID 0 stripes data without redundancy. |
+| SSD | File-backed NAND with a page-level flash translation layer (FTL), out-of-place writes, partial-page updates, discard (TRIM), on-demand garbage collection and simulated erase wear. One host command per SSD is active at a time; channels can overlap within a command. |
+| SSD views | Inspect pages, erase blocks, channel activity, wear and modeled temperatures. The controller and NAND thermal values come from a thermal resistance–capacitance (RC) model. |
+| Projects and RAID | Create, reopen and configure virtual drives. Multiple-drive projects can use Linux software RAID 0 (striping across independent disks). It distributes data across drives without redundancy. |
 | Presets and tuning | 60 HDD presets and 47 SSD profiles. Use them as starting points. Adjust geometry before creation and supported timing, rate or wear controls afterwards. Commercial names identify unofficial reference profiles. |
-| Metrics and UI | Throughput, IOPS, queues and latencies. SSD reports NAND counters and write amplification. Both workspaces have a language selector and independent zoom controls. |
+| Metrics and UI | Throughput, input/output operations per second (IOPS), queues and latencies. SSD reports NAND counters and write amplification. Both workspaces have a language selector and independent zoom controls. |
 
 Core HDD and SSD emulation and local image persistence are implemented. The
 SSD topology exposes chips, dies and planes as addresses. Scheduling is implemented at channel level. SATA and PCIe options model a transfer ceiling
-over NBD. Experimental thermal, timing and wear inputs can represent conditions
-well outside commercial hardware ranges.
+over Network Block Device (NBD). Preset names are educational references to
+drive classes or products. Experimental thermal, timing and wear inputs can
+represent conditions outside commercial hardware ranges. Temperatures and
+wear are simulated. Measured I/O also depends on the host filesystem,
+caching and scheduling. A model's speed setting is a ceiling for part of the
+model; observed throughput includes host overhead.
 
 ### Connect a virtual drive to Linux
 
@@ -76,12 +103,14 @@ Software RAID 0 uses `mdadm`; creating ext4 uses `e2fsprogs`. Choose between
 an existing filesystem, raw virtual devices and ext4 creation on new virtual
 images. Read the confirmation before formatting. Finish writes, unmount or
 safely disconnect the virtual device, then close the project. Filesystem
-allocation maps depend on the layout and filesystem. The Alpha audit covered
-Unix-socket I/O and the connection settings, with kernel attachment untested.
+allocation maps depend on layout and filesystem. RAID 0 has no redundancy.
+Keep backups of complete project directories, and monitor host free space as
+sparse HDD images and SSD databases grow. See [verified configurations](docs/TESTING.md)
+for coverage of desktop, socket and kernel integration.
 
 ### Screenshots
 
-Actual Alpha windows from a test session using temporary images.
+Application screenshots captured with temporary virtual drives.
 
 ![HDD dashboard with two heads per drive and a throughput chart](docs/screenshots/hdd-dashboard.png)
 
@@ -107,33 +136,49 @@ Development tools are unnecessary when running the portable release.
 
 [Go to the English version](#english)
 
-MStorageEmulator — настольный эмулятор жёстких дисков и NAND SSD. Создайте
-виртуальный накопитель на основе пресета или собственных параметров, чтобы
-изучить его работу. Накопитель можно подключить к Linux через NBD.
+MStorageEmulator — приложение для Linux, с которым можно изучать работу
+виртуальных жёстких дисков (HDD) и твердотельных накопителей (SSD). Создайте
+накопитель из пресета или задайте параметры вручную и посмотрите, как
+геометрия, задержки и нагрузка влияют на его поведение.
 
 ### Скачать и запустить
 
-Скачайте [приложение](https://github.com/moisei2010i-star/MStorageEmulator/releases/download/v0.5.0-alpha/MStorageEmulator-v0.5.0-alpha-linux-x86_64.run) и [файл SHA-256](https://github.com/moisei2010i-star/MStorageEmulator/releases/download/v0.5.0-alpha/MStorageEmulator-v0.5.0-alpha-linux-x86_64.run.sha256) из
-[релиза Alpha](https://github.com/moisei2010i-star/MStorageEmulator/releases/tag/v0.5.0-alpha)
-в одну папку. Пока репозиторий приватный, для скачивания нужен доступ к нему.
-Выполните из этой папки:
+1. Откройте [Releases](https://github.com/moisei2010i-star/MStorageEmulator/releases)
+   и выберите нужный выпуск. В разделе **Assets** скачайте приложение для
+   Linux x86_64 с расширением `.run` и соответствующий файл `.run.sha256`
+   из того же выпуска. Сохраните оба файла в одну папку.
+2. Откройте терминал Bash в этой папке и вставьте команды ниже. Когда появится
+   запрос, введите точное имя приложения вместе с `.run`. Если в описании
+   выпуска есть команды с точными именами файлов, можно использовать их.
 
 ```bash
-sha256sum -c MStorageEmulator-v0.5.0-alpha-linux-x86_64.run.sha256
-chmod +x MStorageEmulator-v0.5.0-alpha-linux-x86_64.run
-./MStorageEmulator-v0.5.0-alpha-linux-x86_64.run
+read -r -p 'Имя файла приложения (включая .run): ' app && sha256sum -c -- "$app.sha256" && chmod +x -- "$app" && "./$app"
 ```
 
-Продолжайте после сообщения `OK`. Переносимый файл распаковывает среду
-в закрытую временную папку и запускается от вашего пользователя. Qt и движок уже внутри.
-Система должна предоставлять Linux x86_64, glibc 2.35 или новее, SQLite,
-Bash, tar/gzip, библиотеки и драйверы для Wayland или X11. Если запуск из
-временной папки запрещён, задайте `MSTORAGE_RUNTIME_DIR` с существующей
-доступной для записи папкой, из которой разрешён запуск.
+Приложение запустится только после успешной проверки. Если проверка не
+прошла, скачайте оба файла заново из одного выпуска.
 
-Выберите **English** или **Русский** в любом разделе. Создайте проект HDD или
-SSD в новой папке, начните с одного небольшого диска и откройте карту секторов
-или NAND. Модели можно изучать до подключения устройств к Linux.
+### Системные требования
+
+Qt и движок уже внутри переносимого файла. Приложение запускается от вашего
+пользователя. Нужны Linux x86_64, glibc 2.35 или новее, SQLite, Bash, утилиты GNU
+включая `sha256sum`, tar/gzip, библиотеки и драйверы для Wayland или X11.
+В минимальной среде X11 могут понадобиться библиотеки курсора XCB и XKB,
+а в Debian 12 также `libxcb-shape0`.
+Если запуск из временной папки запрещён, задайте `MSTORAGE_RUNTIME_DIR`
+с существующей папкой, доступной для записи и запуска программ.
+
+### Создайте первый накопитель
+
+1. Выберите **English** или **Русский**, затем откройте мастер HDD или SSD.
+   Выберите новую папку проекта и начните с одного небольшого накопителя.
+2. Выберите пресет и проверьте ёмкость и задержки. Перед созданием задайте
+   геометрию HDD либо размеры страниц и блоков стирания флеш-памяти NAND
+   для SSD. Поддерживаемые настройки задержек и износа можно менять позже.
+3. Откройте карту секторов или NAND, чтобы изучить адреса и записанные данные.
+   Сравнивайте настройки на одинаковой нагрузке, чтобы было проще
+   интерпретировать пропускную способность, задержки и активность. Локальный
+   просмотр доступен до подключения устройства к Linux.
 
 ### Обновление, проекты и удаление
 
@@ -153,20 +198,25 @@ SSD в новой папке, начните с одного небольшог�
 
 ### Что моделирует программа
 
-| Раздел | Возможности v0.5.0-alpha |
+| Раздел | Возможности |
 | --- | --- |
-| HDD | Геометрия пластины, перевод LBA в сектор, разгон шпинделя, перемещение и стабилизация головок. До восьми независимо планируемых головок на диск, очередь и опциональный кеш чтения. Запись сохраняется в разрежённом образе. |
+| HDD | Геометрия пластины, перевод логического адреса блока (LBA) в сектор, разгон шпинделя, перемещение и стабилизация головок. До восьми независимо планируемых головок на диск, очередь и опциональный кеш чтения. Запись сохраняется в разрежённом образе. |
 | Просмотр HDD | Положение пластины и головок, точная карта секторов, тепловая карта чтения и записи, история записи, здоровье и карта занятости для поддерживаемого ext4. Для нескольких накопителей есть отдельный монитор. |
-| SSD | Файловое NAND-хранилище с постраничной FTL, записью в новые физические страницы, обновлением части страницы, TRIM, сборкой мусора по запросу и моделью износа. На SSD активна одна команда хоста; каналы могут работать параллельно внутри неё. |
-| Просмотр SSD | Просмотр страниц, блоков стирания, активности каналов, износа и расчётных температур. Температуры контроллера и NAND вычисляет RC-модель. |
+| SSD | Файловое NAND-хранилище с постраничным слоем трансляции флеш-памяти (FTL), записью в новые физические страницы, обновлением части страницы, освобождением диапазонов (TRIM), сборкой мусора по запросу и моделью износа. На SSD активна одна команда хоста; каналы могут работать параллельно внутри неё. |
+| Просмотр SSD | Просмотр страниц, блоков стирания, активности каналов, износа и расчётных температур. Температуры контроллера и NAND вычисляет модель теплового сопротивления и теплоёмкости (RC). |
 | Проекты и RAID | Создание, открытие и настройка виртуальных накопителей. Проекты с несколькими дисками поддерживают программный RAID 0 Linux. Он распределяет данные по дискам без избыточности. |
 | Пресеты и настройка | 60 пресетов HDD и 47 профилей SSD. Геометрию выбирают до создания, поддерживаемые задержки, скорости и износ можно менять позже. Коммерческие названия обозначают неофициальные профили. |
-| Статистика и интерфейс | Пропускная способность, IOPS, очереди и задержки. У SSD есть счётчики NAND и коэффициент усиления записи. В обоих разделах есть выбор языка и независимый масштаб. |
+| Статистика и интерфейс | Пропускная способность, число операций ввода-вывода в секунду (IOPS), очереди и задержки. У SSD есть счётчики NAND и коэффициент усиления записи. В обоих разделах есть выбор языка и независимый масштаб. |
 
 Основные модели HDD и SSD и локальное хранение образов реализованы.
 В топологии SSD видны микросхемы, кристаллы и плоскости. Планирование операций реализовано на уровне каналов. SATA и PCIe задают
-предел скорости модели через NBD. Экспериментальные параметры задержек,
-температуры и износа могут выходить далеко за пределы реального оборудования.
+предел скорости модели через сетевое блочное устройство Linux (NBD).
+Названия пресетов обозначают учебные сценарии или модели-ориентиры.
+Экспериментальные параметры могут выходить за диапазоны реального
+оборудования. Температура и износ рассчитываются. Измеряемая скорость
+также зависит от файловой системы, кеширования и планирования на хосте.
+Заданная скорость ограничивает часть модели, поэтому наблюдаемая пропускная
+способность учитывает и накладные расходы хоста.
 
 ### Подключение виртуального накопителя к Linux
 
@@ -176,13 +226,15 @@ util-linux. Программный RAID 0 требует `mdadm`, создани
 блочного устройства и создание ext4 на новых образах. Перед форматированием
 прочитайте подтверждение. Закончите запись, размонтируйте или безопасно
 отключите виртуальное устройство, затем закройте проект. Карта занятости
-зависит от формата и расположения файловой системы. В аудите проверяли
-ввод-вывод через Unix-сокеты и диалог подключения. Привилегированное
-подключение через ядро не тестировали.
+зависит от формата и расположения файловой системы. RAID 0 не обеспечивает
+избыточности. Сохраняйте копии полных папок проектов и следите за свободным
+местом на хосте, пока разрежённые образы HDD и базы SSD растут. Результаты
+проверок интерфейса, сокетов и интеграции с ядром описаны в
+[проверенных конфигурациях](docs/TESTING.md).
 
 ### Скриншоты
 
-Реальные окна Alpha из тестовой сессии на временных образах.
+Скриншоты приложения сняты с временными виртуальными накопителями.
 
 ![Два HDD с двумя головками и графиком пропускной способности](docs/screenshots/hdd-russian.png)
 

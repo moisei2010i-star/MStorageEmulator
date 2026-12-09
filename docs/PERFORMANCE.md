@@ -1,6 +1,6 @@
 # Performance on the test laptop
 
-Measured on 2026-12-09 from the downloaded Alpha payload, in KDE Wayland
+Measured on 2026-12-09 from the downloaded v0.5.0-alpha payload, in KDE Wayland
 using XWayland (XCB). See [Test environment](TESTING.md#test-environment).
 Three runs per scenario, four samples at one-second intervals after the
 window appeared and a 650 ms settling delay. No Linux NBD device was connected.

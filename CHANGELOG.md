@@ -2,6 +2,8 @@
 
 ## Documentation updates
 
+- Made the bilingual download and first-run guide independent of release filenames and recorded clean-VM verification of the published build.
+
 - Consolidated English and Russian usage instructions and added the Alpha parameter reference, engineering notes, screenshots and measurements.
 
 ## 0.5.0-alpha

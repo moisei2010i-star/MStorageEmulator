@@ -1,17 +1,20 @@
 # Architecture and mathematical models
 
-This guide describes the published v0.5.0-alpha implementation. The equations implement educational timing and address models. Real HDD firmware, SSD firmware and host device performance are outside the model.
+The equations describe the emulator’s educational timing and address models.
+Real HDD firmware, SSD firmware and host device performance are outside the model.
 
 ## Structure
 
-| Directory | Files in Alpha | Purpose |
+File counts describe the source snapshot tagged [v0.5.0-alpha](https://github.com/moisei2010i-star/MStorageEmulator/tree/v0.5.0-alpha).
+
+| Directory | Files in the measured source snapshot | Purpose |
 | --- | ---: | --- |
 | `src/` | 13 | Rust library, persistent device models, transport, helper and verifiers |
 | `gui/` | 17 | Qt Quick/QML, JavaScript profiles, C++ bridge and scene graph items |
 | `tests/` | 6 | Rust catalog tests and QML interaction scenarios |
 | `translations/` | 1 | English catalog and runtime string mappings, with Russian source strings in QML |
 | `packaging/` | 4 | Portable bundle, launcher and third-party notices |
-| `docs/` | 5 | Alpha subsystem notes. Newer audit documentation is maintained here. |
+| `docs/` | 5 | Subsystem guides and engineering references. |
 
 ```mermaid
 flowchart LR

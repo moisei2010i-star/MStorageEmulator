@@ -1,4 +1,4 @@
-# Linux x86_64 Alpha packaging
+# Linux x86_64 packaging
 
 The portable `.run` bundles the application, the Qt 6.8.3 runtime and QML
 modules, both interface languages, the Rust library and the NBD helper. It uses
@@ -13,8 +13,8 @@ and Qt settings keep their existing locations.
 | --- | --- |
 | CachyOS x86_64, kernel 7.3.6-1-cachyos, glibc 2.44 | Tested the packaged GUI in KDE on Wayland and through XWayland (XCB). Both languages, saved language preference, SSD presets and NAND map checks passed. The host NBD module and tools were found. |
 | Ubuntu 22.04.5 userspace, glibc 2.35, SQLite 3.37 | Built and tested the package in an isolated userspace on the CachyOS kernel. Offscreen language, SSD startup and NAND grid checks passed. The non-privileged disk protocol verifiers passed. A native Ubuntu graphical session and kernel integration remain untested. |
-| Arch Linux | Expected to load on an up-to-date x86_64 userspace with the listed libraries. CachyOS results provide related evidence. A separate Arch installation remains untested. |
-| Debian 12 or later | glibc satisfies the package requirement. Supply the listed graphics libraries and check helper paths before attachment. Launch remains untested. |
+| Arch Linux | A clean QEMU/KVM guest ran the portable application and verified NBD, ext4 and RAID 0 against temporary images. See [clean KVM verification](../docs/TESTING.md#clean-vm-verification). |
+| Debian 12 | A clean QEMU/KVM guest ran the portable application after installing the graphics libraries, including libxcb-shape0. NBD attachment was not run. See [clean KVM verification](../docs/TESTING.md#clean-vm-verification). |
 | Fedora | Current x86_64 releases generally meet the glibc requirement. Check the listed desktop libraries and helper paths. Launch remains untested. |
 | Linux Mint 21 or later | The Ubuntu-derived userspace provides the expected baseline. Confirm the graphics libraries on the installed edition. Launch remains untested. |
 | openSUSE | Current glibc-based editions are candidates when glibc is 2.35 or later. Check libraries and helper paths on the installed edition. Launch remains untested. |
@@ -29,11 +29,10 @@ XCB and XKB runtime libraries, including libxcb-cursor and libxkbcommon-x11.
 
 NBD attachment uses the host kernel, polkit with an authentication agent,
 udev, kmod and util-linux. RAID 0 additionally needs mdadm and kernel MD support.
-Creating ext4 requires e2fsprogs. This Alpha helper looks for system commands
+Creating ext4 requires e2fsprogs. The helper looks for system commands
 under `/usr/bin`. Distributions that install required commands only under
 `/usr/sbin` can run the GUI and local emulation, while attachment or formatting
-may fail. The launcher reports missing tools. Privileged tests were outside
-the test run.
+may fail. The launcher reports missing tools. See [the test matrix](../docs/TESTING.md) for what was verified on the host and in guests.
 
 ## Rebuild
 
@@ -58,6 +57,9 @@ Keep changes focused and write each commit message in English.
 
 ## Release automation
 
+The release helper currently expects version strings in both README entry points.
+Adapt this validation to version-independent documentation before using it.
+
 Use `./packaging/release.sh check vVERSION` to show the previous reachable
 version tag, changes and worktree status. On a clean `main`, use
 `./packaging/release.sh prepare vVERSION` in the compatible build environment.
@@ -71,7 +73,7 @@ For an authorized release from the same commit, fill in
 [the test report](test-report.template.md). Run
 `./packaging/release.sh publish vVERSION OWNER/REPO dist/release-notes.md`
 after reviewing the notes and artifact. This checks the existing repository's
-canonical URL and private visibility, pushes main and the tag without forcing,
+canonical URL and configured visibility, pushes main and the tag without forcing,
 and creates a GitHub draft. It downloads both draft assets and compares them
-to the verified local files, then checks privacy again before publishing. Use an authenticated GitHub
+to the verified local files, then rechecks visibility before publishing. Use an authenticated GitHub
 CLI. Keep working notes and generated artifacts under `dist/`.

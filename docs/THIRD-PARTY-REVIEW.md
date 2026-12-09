@@ -1,8 +1,7 @@
-# Third-party review for public-release preparation
+# Third-party components and licensing
 
-The project itself has no approved license. The separate proposed project
-terms remain a review draft. A public repository should use accurate
-licensing language and retain third-party notices.
+A project-wide license has not been declared. The third-party components
+retain their own licenses and notices.
 
 The Cargo resolution includes libraries under MIT, Apache-2.0 alternatives
 and several additional terms. Foldhash is Zlib, memchr offers Unlicense or MIT,
@@ -16,10 +15,9 @@ SQLite, glibc and graphics libraries are supplied by the host. The bundle
 can be extracted to inspect its sources and replace compatible shared
 libraries. See [packaging notices](../packaging/THIRD-PARTY.txt).
 
-Before public redistribution, review the complete Qt obligations, exact
-third-party notices and GitHub's terms for public repositories. A future
-project license must preserve permissions granted by third-party licenses.
-This inventory is not a legal determination.
+Distribution of the portable bundle is subject to the applicable Qt and
+other third-party terms, including any obligations for source and notices.
+See the [distribution notices](../packaging/THIRD-PARTY.txt).
 
 ## Cargo dependency license metadata
 

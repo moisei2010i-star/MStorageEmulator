@@ -1,6 +1,6 @@
 # Drive configuration reference
 
-Values below are for the v0.5.0-alpha engine. Defaults are the Rust defaults unless the wizard differs. MiB and TiB use powers of 1024. A field without an explicit upper limit still has finite numeric representation and can be constrained by the other fields. Validator acceptance does not imply a realistic product or a feasible workload.
+The tables show engine defaults unless the wizard differs. MiB and TiB use powers of 1024. A field without an explicit upper limit still has finite numeric representation and can be constrained by the other fields. Validator acceptance does not imply a realistic product or a feasible workload.
 
 ## HDD
 
