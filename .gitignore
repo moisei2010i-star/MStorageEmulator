@@ -15,7 +15,7 @@ ssd-*.lock
 **/volume.json
 **/project.json.tmp
 
-# Local launcher and checks specific to the adjacent 0.1 installation
+# Local launchers, generated data and development checks
 /MechanicalStorageLab05.desktop
 /baseline-0.1.sha256.json
 /tests/check_isolation.py

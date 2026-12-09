@@ -1,4 +1,4 @@
-MStorageEmulator 0.5.0-alpha — third-party notices
+MStorageEmulator — third-party notices
 
 This distribution bundles dynamically linked Qt 6.8.3 libraries, QML modules,
 platform plugins and translations from the Qt Project's Linux x86_64 SDK.

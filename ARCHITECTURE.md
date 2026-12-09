@@ -41,7 +41,7 @@ WRITE/FUA всегда write-through: физический план заверш
 
 `mstorage-helper` проверяет UID сокета, peer credentials, собственную сигнатуру MSL05R01, геометрию и факт virgin перед mkfs. Сам выбирает свободный NBD; произвольный путь физического диска GUI не принимает. Flags отражают реальную поддержку FUA/FLUSH/TRIM и rotational=0 для SSD. Сеансы, udev rules, md names и mountpoints имеют префикс msl05, cleanup не удаляет правила 0.1. Общий модуль NBD при активных устройствах не выгружается ради настройки.
 
-Версии 0.5 и 0.1 используют отдельные настройки Qt и каталоги сборки.
+Приложение хранит настройки Qt отдельно от настроек версии 0.1.
 
 
 Карта SSD: metadata-only read-only SQLite/WAL snapshots, independent of the I/O mutex and owning device Arc; the registry is released before scans. Close/reopen cannot retain a device lock solely because of an old map task. Bridge responses carry the device socket generation and are discarded after close/reopen. Whole-address-space maps use bounded tiles with exact page-state totals, whole-block aggregation for large page overviews, and maximum physical wear. GPU nodes are chunked below 65536 vertices; no per-page QML objects are allocated. Idle maps are cached by write/TRIM/GC/fault/config stamps, and activity uses completed/active engine events, excluding future scheduled operations.

@@ -46,3 +46,34 @@ See the [distribution notices](../packaging/THIRD-PARTY.txt).
 | unicode-ident | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | vcpkg | 0.2.15 | MIT/Apache-2.0 |
 | zmij | 1.0.23 | MIT |
+
+## Portable artifact verification
+
+For the published v0.5.0-alpha artifact, the five Qt 6.8.3 source archives
+matched the SHA-256 files published by Qt. The checked modules were Qt Base,
+Declarative, SVG, Translations and Wayland. Their source archives include
+license texts and material that may have different terms from the runtime
+binaries. A source tree can contain GPL tools and compositor code that do
+not form part of the application's linked runtime.
+
+ELF metadata confirms dynamic linkage to Qt and an origin-relative library
+search path. In an extracted copy of the bundle, a Qt Quick Controls shared
+library with an added test section loaded and passed the language check.
+This demonstrates replacement of a compatible shared library. It does not
+reconstruct the Qt SDK build.
+
+| Component | Redistribution considerations |
+| --- | --- |
+| Qt runtime, plugins and translations | Verify the applicable license option and notices for every shipped file. When relying on LGPL, provide the applicable GPL and LGPL texts, corresponding source and any required build information. Preserve compatible library replacement and debugging rights. |
+| ICU 73.2 | Retain its Unicode license and third-party notices, including the applicable data notices. |
+| Rust dependencies | Preserve the copyright and license notices required by the chosen terms. Where using Apache-2.0, retain applicable notices and comply with the requirements for modified files. |
+| Host SQLite, glibc, C++ runtime, desktop and graphics libraries | These are loaded from the system. The bundle does not supply their shared library files. Any later bundling requires a separate redistribution review. |
+
+A separate license for original project code is possible in principle where
+the linked runtime is available under compatible terms, such as LGPL, and
+its conditions are met. The project terms cannot narrow third-party rights.
+Before public distribution, confirm the official SDK build inputs and
+corresponding-source coverage for the exact shipped binaries and embedded
+components, and complete the binary-to-license inventory for Qt plugins,
+translations and assets. This verification does not establish that the
+current bundle has completed that compliance review.
