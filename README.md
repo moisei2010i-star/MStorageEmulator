@@ -22,6 +22,17 @@ geometry, timing and workload affect its behavior.
 
 ### Download and first launch
 
+**Recommended for Linux x86_64** · [Releases](https://github.com/moisei2010i-star/MStorageEmulator/releases)
+
+Download the AppImage and SHA256SUMS into one folder. For optional verification
+run `sha256sum -c SHA256SUMS` there. In Dolphin open Properties → Permissions,
+allow execution and double-click the AppImage. The main window opens directly.
+No installation, Internet or development tools are needed for local simulation.
+Keep the file on a filesystem that permits execution. The runtime uses FUSE.
+Without FUSE, use `./filename.AppImage --appimage-extract-and-run` with the actual filename.
+
+#### Alternative installer (when a .run is provided)
+
 1. Open [Releases](https://github.com/moisei2010i-star/MStorageEmulator/releases)
    and select the release you want. Under **Assets**, download the Linux x86_64
    application ending in `.run` and its matching `.run.sha256` file from the
@@ -49,9 +60,9 @@ used with Niri.
 
 The portable launcher includes Qt and the emulator and runs as your desktop
 user. It needs Linux x86_64, glibc 2.35 or later, SQLite, Bash, GNU core utilities
-including `sha256sum`, tar/gzip and working Wayland or X11 libraries and
+including `sha256sum`, tar/gzip (for .run) and working Wayland or X11 libraries and
 graphics drivers. Minimal X11 installations may also need the XCB cursor and
-XKB runtime libraries and, on Debian 12, `libxcb-shape0`. If the temporary filesystem disallows execution, set
+XKB runtime libraries and, on Debian 12, `libxcb-shape0`. For .run, if the temporary filesystem disallows execution, set
 `MSTORAGE_RUNTIME_DIR` to an existing writable directory that permits it.
 
 ### Create your first drive
@@ -153,6 +164,17 @@ MStorageEmulator — приложение для Linux, с которым мож
 
 ### Скачать и запустить
 
+**Рекомендуется для Linux x86_64** · [Релизы](https://github.com/moisei2010i-star/MStorageEmulator/releases)
+
+Скачайте AppImage и SHA256SUMS в одну папку. Для проверки выполните там
+`sha256sum -c SHA256SUMS`. В Dolphin откройте «Свойства» → «Права доступа»,
+разрешите выполнение и дважды щёлкните по AppImage. Сразу откроется главное окно.
+Для локальной эмуляции установка, интернет и инструменты разработки не нужны.
+Выберите раздел, где разрешён запуск программ. Для монтирования нужен FUSE.
+Без него выполните `./имя.AppImage --appimage-extract-and-run`, подставив имя файла.
+
+#### Другой вариант (если в релизе есть .run)
+
 1. Откройте [Releases](https://github.com/moisei2010i-star/MStorageEmulator/releases)
    и выберите нужный выпуск. В разделе **Assets** скачайте приложение для
    Linux x86_64 с расширением `.run` и соответствующий файл `.run.sha256`
@@ -181,10 +203,10 @@ read -r -p 'Имя файла приложения (включая .run): ' app 
 
 Qt и движок уже внутри переносимого файла. Приложение запускается от вашего
 пользователя. Нужны Linux x86_64, glibc 2.35 или новее, SQLite, Bash, утилиты GNU
-включая `sha256sum`, tar/gzip, библиотеки и драйверы для Wayland или X11.
+включая `sha256sum`, tar/gzip (для .run), библиотеки и драйверы для Wayland или X11.
 В минимальной среде X11 могут понадобиться библиотеки курсора XCB и XKB,
 а в Debian 12 также `libxcb-shape0`.
-Если запуск из временной папки запрещён, задайте `MSTORAGE_RUNTIME_DIR`
+Для .run, если запуск из временной папки запрещён, задайте `MSTORAGE_RUNTIME_DIR`
 с существующей папкой, доступной для записи и запуска программ.
 
 ### Создайте первый накопитель

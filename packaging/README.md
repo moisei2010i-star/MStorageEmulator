@@ -1,5 +1,12 @@
 # Linux x86_64 packaging
 
+## AppImage (recommended)
+
+Run release.sh prepare as described below on a baseline x86_64 glibc 2.35 builder.
+Then run `./packaging/build-appimage.sh` on the same clean commit with squashfs-tools, curl and GNU tar. Set APPIMAGE_RUNTIME to a local copy of type2-runtime x86_64 fedfad5 if continuous has changed. The script checks its pinned SHA-256, reuses the verified .run and writes the image, SHA256SUMS and LICENSES.tar.gz to dist/releases/vVERSION. Qt sources remain inside the image. Use `./packaging/test-appimage.sh PATH_TO_IMAGE` with FUSE before drafting. The .run installer stays available locally.
+
+## Alternative installer
+
 The Linux x86_64 `.run` bundles the application, Qt, both interface
 languages and the NBD helper. It extracts to a temporary directory on each
 launch. A graphical launch opens the setup window, where you can choose
@@ -95,7 +102,7 @@ For an authorized release from the same commit, fill in the
 [bilingual release notes](release-notes.template.md). Run
 `./packaging/release.sh draft vVERSION OWNER/REPO dist/release-notes.md`.
 It pushes main and the tag without forcing, creates a draft and verifies
-that both downloaded GitHub assets match the prepared files. Use an
+that all three downloaded GitHub assets match the prepared files. Use an
 authenticated GitHub CLI. Preserve the repository's configured visibility.
 
 Test the downloaded draft artifact in a clean environment. Complete the

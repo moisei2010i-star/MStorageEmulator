@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.4
+
+- Launch the main window directly from an AppImage. Keep the optional .run installer build and the existing 0.5 data locations. Stage the helper outside FUSE and report missing NBD support.
+- AppImage открывает главное окно сразу. Сохранены сборка .run и пути данных 0.5. Помощник запускается вне FUSE, при отсутствии NBD выводится пояснение.
+
 ## Documentation updates
 
 - Made the bilingual download and first-run guide independent of release filenames and recorded clean-VM verification of the published build.
