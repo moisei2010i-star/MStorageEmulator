@@ -697,7 +697,8 @@ fn configured_nbd_count() -> usize {
 fn prepare_nbd(requested: usize) -> R<()> {
     let target = requested.max(64).to_string();
     let arg = format!("nbds_max={target}");
-    run("modprobe", &["nbd", &arg, "max_part=16"])?;
+    run("modprobe", &["nbd", &arg, "max_part=16"])
+        .map_err(|e| format!("NBD unavailable. Local emulation still works. / NBD недоступен. Локальная эмуляция доступна. {e}"))?;
     let parts = std::fs::read_to_string("/sys/module/nbd/parameters/max_part")
         .map_err(|e| e.to_string())?;
     let active = std::fs::read_dir("/sys/class/block")

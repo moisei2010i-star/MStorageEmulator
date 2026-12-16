@@ -11,6 +11,8 @@
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QUrl>
+#include <QTemporaryDir>
+#include <memory>
 #include <QPointer>
 #include <QThreadPool>
 #include <QRunnable>
@@ -186,6 +188,13 @@ bool Bridge::createProject(QString path, QString name, int count, bool raid,
 void Bridge::helper(QString cmd, QJsonObject input) {
   if (m_busy)
     return;
+  if (!m_process && cmd == "connect" &&
+      (QStandardPaths::findExecutable("pkexec").isEmpty() ||
+       !QFileInfo("/usr/bin/modprobe").isExecutable())) {
+    fail("NBD requires pkexec and /usr/bin/modprobe. Local emulation remains available.\n"
+         "Для NBD нужны pkexec и /usr/bin/modprobe. Локальная эмуляция доступна.");
+    return;
+  }
   m_busy = true;
   m_pending = cmd;
   m_systemMessage = cmd == "disconnect"
@@ -257,10 +266,28 @@ void Bridge::helper(QString cmd, QJsonObject input) {
               proc->deleteLater();
             });
 #ifdef MSTORAGE_PORTABLE
-    const auto helper = QDir(QCoreApplication::applicationDirPath())
+    auto helper = QDir(QCoreApplication::applicationDirPath())
                             .absoluteFilePath("../libexec/mstorage-helper");
 #else
     const auto helper = QStringLiteral(MSL_HELPER);
+#endif
+#ifdef MSTORAGE_PORTABLE
+    // A user FUSE mount can be inaccessible to the polkit process.
+    if (qEnvironmentVariableIsSet("MSTORAGE_APPIMAGE")) {
+      auto dir = std::make_shared<QTemporaryDir>();
+      const auto copy = dir->filePath("mstorage-helper");
+      if (!dir->isValid() || !QFile::copy(helper, copy) ||
+          !QFile::setPermissions(copy, QFile::ReadOwner | QFile::ExeOwner)) {
+        m_process = nullptr;
+        proc->deleteLater();
+        m_busy = false;
+        emit statusChanged();
+        fail("Cannot stage NBD helper / Не удалось подготовить помощник NBD");
+        return;
+      }
+      connect(proc, &QObject::destroyed, [dir] {});
+      helper = copy;
+    }
 #endif
     proc->start("pkexec",
                 {helper, "agent",
