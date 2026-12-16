@@ -135,7 +135,7 @@ verify_checksum "$release_dir"
 
 expected_prerelease=false
 release_flags=()
-if [[ $version == *-* || $version == 0.5.4 ]]; then
+if [[ $version == *-* ]] || grep -Fq "Alpha development status" README.md; then
     expected_prerelease=true
     release_flags+=(--prerelease)
 fi

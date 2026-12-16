@@ -37,8 +37,9 @@ Terminal=false
 EOF
 cp packaging/MStorageEmulator.svg "$app/"
 ln -s MStorageEmulator.svg "$app/.DirIcon"
-cp "$runtime" "$tmp/$name"
-mksquashfs "$app" "$tmp/$name" -noappend -all-root -comp gzip -no-progress -offset "$(stat -c %s "$runtime")"
+mksquashfs "$app" "$tmp/root.squashfs" -noappend -all-root -comp gzip -no-progress
+
+cat "$runtime" "$tmp/root.squashfs" > "$tmp/$name"
 chmod 755 "$tmp/$name"
 "$tmp/$name" --appimage-offset
 tar -C "$app" -czf "$tmp/LICENSES.tar.gz" notices THIRD-PARTY.txt

@@ -3,7 +3,7 @@
 ## AppImage (recommended)
 
 Run release.sh prepare as described below on a baseline x86_64 glibc 2.35 builder.
-Then run `./packaging/build-appimage.sh` on the same clean commit with squashfs-tools, curl and GNU tar. Set APPIMAGE_RUNTIME to a local copy of type2-runtime x86_64 fedfad5 if continuous has changed. The script checks its pinned SHA-256, reuses the verified .run and writes the image, SHA256SUMS and LICENSES.tar.gz to dist/releases/vVERSION. Qt sources remain inside the image. Use `./packaging/test-appimage.sh PATH_TO_IMAGE` with FUSE before drafting. The .run installer stays available locally.
+Then run `./packaging/build-appimage.sh` on the same clean commit with squashfs-tools, curl and GNU tar. Set APPIMAGE_RUNTIME to a local copy of type2-runtime x86_64 fedfad5 if continuous has changed. The script checks its pinned SHA-256, reuses the verified .run and writes the image, SHA256SUMS and LICENSES.tar.gz to dist/releases/vVERSION. Qt sources remain inside the image. Use `./packaging/test-appimage.sh PATH_TO_IMAGE` with FUSE and GPU rendering on Wayland (or QT_QPA_PLATFORM=xcb) before drafting. The .run installer stays available locally.
 
 ## Alternative installer
 
