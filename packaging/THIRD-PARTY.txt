@@ -15,5 +15,6 @@ Rust dependency notices are in notices/rust/. The exact versions of these
 dependencies are recorded in Cargo.lock in the source repository.
 
 To inspect the Qt sources or replace compatible Qt shared libraries, run the
-release file with --extract NEW_DIRECTORY, then launch NEW_DIRECTORY/bin/MStorageEmulator.
+.run with --extract NEW_DIRECTORY or the AppImage with --appimage-extract,
+then launch bin/MStorageEmulator inside the extracted directory.
 The host supplies glibc, SQLite, the graphics drivers and desktop libraries.

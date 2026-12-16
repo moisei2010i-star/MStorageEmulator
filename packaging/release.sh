@@ -52,7 +52,9 @@ if [[ $action != preflight ]]; then
     [[ $(git branch --show-current) == main ]] || fail "Release from main."
     [[ -z $(git status --porcelain) ]] || fail "Commit the reviewed changes before releasing."
 fi
-artifact=MStorageEmulator-$tag-linux-x86_64.run
+installer=MStorageEmulator-$tag-linux-x86_64.run
+artifact=MStorageEmulator-$version-linux-x86_64.AppImage
+assets=("$artifact" SHA256SUMS LICENSES.tar.gz)
 release_dir="$root/dist/releases/$tag"
 
 if [[ $action == prepare ]]; then
@@ -74,12 +76,12 @@ if [[ $action == prepare ]]; then
         cargo test --locked -- --skip ext4_bitmap_matches_free_count
     fi
     MSTORAGE_OUTPUT_DIR="$output" ./packaging/build-portable.sh
-    (cd "$output" && sha256sum -c "$artifact.sha256")
+    (cd "$output" && sha256sum -c "$installer.sha256")
     (
         cd "$test_home"
-        "$output/$artifact" --language en --language-check
-        "$output/$artifact" --language ru --ssd --smoke
-        "$output/$artifact" --language en --ssd-grid-check
+        "$output/$installer" --language en --language-check
+        "$output/$installer" --language ru --ssd --smoke
+        "$output/$installer" --language en --ssd-grid-check
     )
     "$output/cargo/release/mstorage-hdd-verify"
     "$output/cargo/release/mstorage-hdd-verify" --creation-failure-check
@@ -87,7 +89,7 @@ if [[ $action == prepare ]]; then
     printf '%s\n' "$commit" > "$output/source-commit"
     # Move only the verified release files. Build objects stay outside Git.
     mkdir "$release_dir"
-    mv "$output/$artifact" "$output/$artifact.sha256" "$output/source-commit" "$release_dir/"
+    mv "$output/$installer" "$output/$installer.sha256" "$output/source-commit" "$release_dir/"
     printf 'Verified artifacts: %s\n' "$release_dir"
     exit 0
 fi
@@ -124,7 +126,7 @@ fi
 verify_checksum() {
     local directory=$1 digest
     digest=$(sha256sum -- "$directory/$artifact")
-    [[ $(cat "$directory/$artifact.sha256") == "${digest%% *}  $artifact" ]] ||
+    [[ $(cat "$directory/SHA256SUMS") == "${digest%% *}  $artifact" ]] ||
         fail "Checksum or checksum filename mismatch for $artifact."
 }
 [[ -f $release_dir/source-commit && $(cat "$release_dir/source-commit") == "$commit" ]] ||
@@ -133,7 +135,7 @@ verify_checksum "$release_dir"
 
 expected_prerelease=false
 release_flags=()
-if [[ $version == *-* ]]; then
+if [[ $version == *-* || $version == 0.5.4 ]]; then
     expected_prerelease=true
     release_flags+=(--prerelease)
 fi
@@ -147,13 +149,14 @@ verify_draft() {
         fail "The remote tag does not resolve to the prepared commit."
     remote_assets=$(gh release view "$tag" --repo "$repo" --json assets \
         --jq '.assets | map(.name) | sort | join("\n")')
-    [[ $remote_assets == $(printf '%s\n' "$artifact" "$artifact.sha256" | sort) ]] ||
-        fail "The draft asset list differs from the two expected files."
+    [[ $remote_assets == $(printf '%s\n' "${assets[@]}" | sort) ]] ||
+        fail "The draft asset list differs from the expected files."
     download=$(mktemp -d)
     trap "rm -rf -- $(printf '%q' "$download")" EXIT
     gh release download "$tag" --repo "$repo" --dir "$download" \
-        --pattern "$artifact" --pattern "$artifact.sha256"
-    cmp "$release_dir/$artifact.sha256" "$download/$artifact.sha256"
+        --pattern "$artifact" --pattern SHA256SUMS --pattern LICENSES.tar.gz
+    cmp "$release_dir/LICENSES.tar.gz" "$download/LICENSES.tar.gz"
+    cmp "$release_dir/SHA256SUMS" "$download/SHA256SUMS"
     cmp "$release_dir/$artifact" "$download/$artifact"
     verify_checksum "$download"
     rm -rf -- "$download"
@@ -180,7 +183,7 @@ if [[ $action == draft ]]; then
         push --atomic "$repo_url.git" refs/heads/main:refs/heads/main "refs/tags/$tag:refs/tags/$tag"
     gh release create "$tag" --repo "$repo" --draft --verify-tag "${release_flags[@]}" \
         --title "MStorageEmulator $tag" --notes-file "$notes" \
-        "$release_dir/$artifact" "$release_dir/$artifact.sha256"
+        "${assets[@]/#/$release_dir/}"
     verify_draft
     printf '%s\n' 'Draft verified. Test the downloaded artifact in a clean environment before publishing.'
     exit 0
