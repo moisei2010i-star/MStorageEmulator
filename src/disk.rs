@@ -203,9 +203,20 @@ impl Disk {
         let runtime = std::env::var("XDG_RUNTIME_DIR")
             .map(PathBuf::from)
             .unwrap_or_else(|_| dir.to_path_buf());
-        let token = SOCKET_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        let socket = runtime.join(format!("msl05-{}-{token}-{id}.sock", std::process::id()));
-        let listener = UnixListener::bind(&socket).map_err(err)?;
+        // A crash or an older build may leave a socket behind after PID reuse.
+        // Never unlink an address we did not bind.
+        let mut retries = 0;
+        let (socket, listener) = loop {
+            let token = SOCKET_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            let path = runtime.join(format!("msl05-{}-{token}-{id}.sock", std::process::id()));
+            match UnixListener::bind(&path) {
+                Ok(listener) => break (path, listener),
+                Err(e) if e.kind() == std::io::ErrorKind::AddrInUse && retries < 64 => {
+                    retries += 1;
+                }
+                Err(e) => return Err(err(e)),
+            }
+        };
         std::fs::set_permissions(&socket, std::fs::Permissions::from_mode(0o600)).map_err(err)?;
         let (tx, rx) = mpsc::sync_channel(c.queue);
         let d = Arc::new(Self {
