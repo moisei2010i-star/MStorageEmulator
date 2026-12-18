@@ -5,6 +5,8 @@
 
 - Rootless per-drive NBD for HDD and SSD with QEMU addresses and optional Native mode.
 - Экспорт HDD и SSD по NBD без root, адреса для QEMU и дополнительный режим Native.
+- CachyOS, 7200 RPM, no cache, 128 synchronous 4 KiB reads at (71 × i mod 2048) × 4096. Mean 9.138 ms on 0.5.4 private socket, 9.140 ms on preview Rootless. Single offscreen run, no kernel attachment.
+- CachyOS, 7200 об/мин, без кэша, 128 синхронных чтений 4 КиБ по адресу (71 × i mod 2048) × 4096. Среднее 9,138 мс через внутренний сокет 0.5.4 и 9,140 мс через Rootless предварительной сборки. Один прогон offscreen без подключения к ядру.
 
 ## 0.5.4
 

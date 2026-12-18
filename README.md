@@ -20,6 +20,29 @@ geometry, timing and workload affect its behavior.
 
 [Перейти к русской версии](#русский)
 
+### Rootless HDD and SSD
+
+Open a project and select **Rootless · NBD**. Pick a disk and copy its address.
+With QEMU tools installed, paste it in place of ADDRESS for a read-only check.
+
+```sh
+qemu-io -r -f raw -c 'read 0 4096' 'ADDRESS'
+```
+
+Each open disk has a writable oldstyle NBD Unix socket (0600, same user).
+Treat processes under your account as trusted. Use one client per disk, align
+I/O to its logical sector (512 or 4096 bytes for HDD), and stop the client
+before closing the project. Addresses change on reopen. Never edit backing
+files directly. QEMU is optional. No Docker, kernel module or polkit is needed.
+The original queue, timing, cache and media models handle requests.
+
+**Native · Linux** retains optional privileged host devices, mounting and mdadm
+RAID 0. Rootless exposes individual members only. Writing to a member outside
+its array can destroy data. Ordinary file managers need a mounted filesystem.
+Use a Linux desktop with glibc 2.35+, SQLite, X11/Wayland, OpenGL/EGL,
+xkbcommon and fonts. Minimal cloud images lack desktop libraries.
+See [build instructions](packaging/README.md) and [measurements](CHANGELOG.md).
+
 ### Download and first launch
 
 **Recommended for Linux x86_64** · [Releases](https://github.com/moisei2010i-star/MStorageEmulator/releases)
@@ -161,6 +184,31 @@ MStorageEmulator — приложение для Linux, с которым мож
 виртуальных жёстких дисков (HDD) и твердотельных накопителей (SSD). Создайте
 накопитель из пресета или задайте параметры вручную и посмотрите, как
 геометрия, задержки и нагрузка влияют на его поведение.
+
+### HDD и SSD без root
+
+Откройте проект и нажмите **Rootless · NBD**. Выберите диск и скопируйте адрес.
+При наличии утилит QEMU подставьте его вместо ADDRESS для проверки только чтением.
+
+```sh
+qemu-io -r -f raw -c 'read 0 4096' 'ADDRESS'
+```
+
+У каждого открытого диска есть доступный для записи Unix-сокет NBD oldstyle
+(0600, тот же пользователь). Доверяйте только проверенным приложениям своей
+учётной записи. Используйте один клиент на диск, выравнивайте запросы по
+логическому сектору (512 или 4096 байт у HDD) и завершайте клиент перед
+закрытием проекта. При открытии адрес меняется. Не редактируйте образы напрямую.
+QEMU необязателен. Docker, модуль ядра и polkit не нужны. Запросы проходят
+через прежние очередь, модели задержек, кэша и носителей.
+
+**Native · Linux** сохраняет системные устройства, монтирование и RAID 0
+через mdadm с повышенными правами. Rootless отдаёт только отдельных участников.
+Запись вне массива может уничтожить данные. Файловым менеджерам нужна
+смонтированная ФС. Требуется рабочий стол Linux с glibc 2.35+, SQLite,
+X11/Wayland, OpenGL/EGL, xkbcommon и шрифтами. В минимальных облачных
+образах нет графических библиотек. См. [сборку](packaging/README.md)
+и [замеры](CHANGELOG.md).
 
 ### Скачать и запустить
 
