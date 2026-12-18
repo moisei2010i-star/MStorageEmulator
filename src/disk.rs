@@ -168,7 +168,18 @@ impl Disk {
         if !image.metadata().map_err(err)?.is_file() {
             return Err("Образ должен быть обычным файлом".into());
         }
-        if unsafe { libc::flock(image.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+        // The last head can still hold its Arc briefly after sending a reply.
+        // Allow teardown on immediate reopen, retaining exclusive ownership.
+        let deadline = Instant::now() + Duration::from_millis(25);
+        while unsafe { libc::flock(image.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+            let error = std::io::Error::last_os_error();
+            if error.kind() != std::io::ErrorKind::WouldBlock {
+                return Err(err(error));
+            }
+            if Instant::now() < deadline {
+                thread::sleep(Duration::from_millis(1));
+                continue;
+            }
             return Err(
                 "Образ уже используется другим процессом. Закройте второй экземпляр проекта".into(),
             );
