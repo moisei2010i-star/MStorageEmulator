@@ -1142,6 +1142,67 @@ impl Drop for Disk {
 mod integration_tests {
     use super::*;
     #[test]
+    fn rootless_hdd_reconnect_and_bounds() {
+        for sector in [512, 4096] {
+            let dir = std::env::temp_dir().join(format!("msl-nbd-{}-{sector}", std::process::id()));
+            std::fs::create_dir(&dir).unwrap();
+            let c = Config {
+                capacity: 8 << 20,
+                sector,
+                ..Config::default()
+            };
+            let d = Disk::open(&dir, 0, c.clone(), true).unwrap();
+            let connect = || {
+                let mut stream = UnixStream::connect(d.socket.with_extension("nbd")).unwrap();
+                stream
+                    .set_read_timeout(Some(Duration::from_secs(8)))
+                    .unwrap();
+                let mut hello = [0; 152];
+                stream.read_exact(&mut hello).unwrap();
+                assert_eq!(&hello[..8], b"NBDMAGIC");
+                assert_eq!(&hello[16..24], &c.capacity.to_be_bytes());
+                assert_eq!(&hello[24..28], &5u32.to_be_bytes());
+                stream
+            };
+            let data = vec![0x5a; sector as usize];
+            let request = |s: &mut UnixStream, cmd: u32, offset: u64, fails: bool| {
+                let mut h = [0; 28];
+                h[..4].copy_from_slice(&0x25609513u32.to_be_bytes());
+                h[4..8].copy_from_slice(&cmd.to_be_bytes());
+                h[8..16].copy_from_slice(b"test-hdd");
+                h[16..24].copy_from_slice(&offset.to_be_bytes());
+                if cmd != 3 {
+                    h[24..].copy_from_slice(&(sector as u32).to_be_bytes());
+                }
+                s.write_all(&h).unwrap();
+                if cmd == 1 {
+                    s.write_all(&data).unwrap();
+                }
+                let mut reply = [0; 16];
+                s.read_exact(&mut reply).unwrap();
+                assert_eq!(&reply[..4], &0x67446698u32.to_be_bytes());
+                assert_eq!(&reply[8..], b"test-hdd");
+                assert_eq!(reply[4..8] != [0; 4], fails);
+                if cmd == 0 && !fails {
+                    let mut out = vec![0; data.len()];
+                    s.read_exact(&mut out).unwrap();
+                    assert_eq!(out, data);
+                }
+            };
+            let mut s = connect();
+            request(&mut s, 1, c.capacity - sector, false);
+            request(&mut s, 3, 0, false);
+            drop(s);
+            let mut s = connect();
+            request(&mut s, 1, c.capacity, true);
+            request(&mut s, 0, c.capacity - sector, false);
+            drop(s);
+            drop(d);
+            std::fs::remove_dir_all(dir).unwrap();
+        }
+    }
+
+    #[test]
     fn sector_storage_cache_and_live_state() {
         for sector in [512, 4096] {
             let dir =
