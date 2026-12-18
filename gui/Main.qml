@@ -18,12 +18,16 @@ ApplicationWindow {
   width: Math.min(640, parent.width - 32)
   modal: true
   title: "Rootless · NBD"
+  palette.windowText: "#e3edf7"
+  palette.text: "#e3edf7"
+  header: Label { text: rootlessDialog.title; color: "#52dec9"; padding: 16; font.pixelSize: 19 }
   standardButtons: Dialog.Close
   contentItem: ColumnLayout {
    spacing: 12
    Label {
     Layout.fillWidth: true
     wrapMode: Text.Wrap
+    color: "#e3edf7"
     text: qsTranslate("MStorage", "Один клиент на диск. Скопируйте адрес для QEMU. Перед закрытием проекта завершите работу клиента.")
    }
    ComboBox {
@@ -45,6 +49,7 @@ ApplicationWindow {
      id: exportUri
      Layout.fillWidth: true
      readOnly: true
+     onTextChanged: cursorPosition = 0
      selectByMouse: true
      text: lab.rootlessUri((win.disks[exportDisk.currentIndex] || {}).socket || "")
     }
@@ -208,7 +213,7 @@ ApplicationWindow {
     }
     LanguagePicker{objectName:"hddLanguagePicker";Layout.fillWidth:true}
     Button{text:qsTranslate("MStorage", "Настройки интерфейса");Layout.fillWidth:true;onClicked:preferences.open()}
-    Muted{text:"v0.5.4 · Rust / Qt Quick\nWrite-through · ext4";lineHeight:1.5}
+    Muted{text:"v"+Qt.application.version+" · Rust / Qt Quick\nWrite-through · ext4";lineHeight:1.5}
    }
   }
   ColumnLayout {

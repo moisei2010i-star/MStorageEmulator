@@ -352,7 +352,9 @@ bool Bridge::canClose() {
   if (m_hasProject) {
     for (auto d : m_state["disks"].toList())
       if (d.toMap()["connected"].toBool()) {
-        fail("NBD подключён. Используйте безопасное отключение.");
+        fail(m_storage.isEmpty()
+                 ? "Rootless NBD: close the client first. / Сначала завершите работу клиента."
+                 : "NBD подключён. Используйте безопасное отключение.");
         return false;
       }
     auto result = call({{"cmd", "flush"}});
