@@ -1,5 +1,11 @@
 # Changelog
 
+
+## 0.6.0-alpha.1
+
+- Rootless per-drive NBD for HDD and SSD with QEMU addresses and optional Native mode.
+- Экспорт HDD и SSD по NBD без root, адреса для QEMU и дополнительный режим Native.
+
 ## 0.5.4
 
 - Launch the main window directly from an AppImage. Keep the optional .run installer build and the existing 0.5 data locations. Stage the helper outside FUSE and report missing NBD support.
