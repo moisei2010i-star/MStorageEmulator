@@ -1244,6 +1244,7 @@ impl Drop for Ssd {
             let _ = c.db.execute_batch("PRAGMA wal_checkpoint(TRUNCATE);");
         }
         let _ = std::fs::remove_file(&self.socket);
+        let _ = std::fs::remove_file(self.socket.with_extension("nbd"));
     }
 }
 struct Schedule {
@@ -1506,6 +1507,22 @@ mod tests {
             command_us: 1.,
             ..Config::default()
         }
+    }
+    #[test]
+    #[ignore = "requires qemu-io"]
+    fn rootless_qemu() {
+        let path = directory("qemu");
+        let d = Ssd::open(&path, 0, tiny(), true).unwrap();
+        let socket = d.socket.with_extension("nbd");
+        let status = std::process::Command::new("qemu-io")
+            .args(["-f", "raw", "-c", "write -P 90 0 4096", "-c", "flush",
+                   "-c", "read -P 90 0 4096"])
+            .arg(format!("nbd+unix:///?socket={}", socket.display()))
+            .status().unwrap();
+        assert!(status.success());
+        assert_eq!(d.execute(0, 0, 4096, None).unwrap(), vec![90; 4096]);
+        drop(d);
+        std::fs::remove_dir_all(path).unwrap();
     }
     #[test]
     fn persistent_out_of_place_ftl_trim_and_failure_atomicity() {

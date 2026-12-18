@@ -8,7 +8,6 @@ use std::{
     },
     path::{Path, PathBuf},
     sync::{Arc, Weak},
-    time::Duration,
 };
 pub type Result<T> = std::result::Result<T, String>;
 pub trait BlockDevice: Send + Sync {
@@ -48,7 +47,7 @@ pub fn listen<D: BlockDevice + 'static>(device: &Arc<D>, socket: &Path) -> Resul
     let listener = UnixListener::bind(socket).map_err(|e| e.to_string())?;
     std::fs::set_permissions(socket, std::fs::Permissions::from_mode(0o600))
         .map_err(|e| e.to_string())?;
-    listener.set_nonblocking(true).map_err(|e| e.to_string())?;
+    let listener = Ports::bind(listener, socket)?;
     let weak: Weak<D> = Arc::downgrade(device);
     let cleanup = PathBuf::from(socket);
     std::thread::Builder::new()
@@ -57,16 +56,21 @@ pub fn listen<D: BlockDevice + 'static>(device: &Arc<D>, socket: &Path) -> Resul
         .spawn(move || {
             while weak.strong_count() > 0 {
                 match listener.accept() {
-                    Ok((mut stream, _)) => {
+                    Ok((mut stream, rootless)) => {
                         if let Some(d) = weak.upgrade() {
                             d.set_connected(true);
-                            let _ = serve(&*d, &mut stream);
+                            let _ = serve(&*d, &mut stream, rootless);
                             let _ = d.execute(3, 0, 0, None);
                             d.set_connected(false);
                         }
                     }
-                    Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
-                        std::thread::sleep(Duration::from_millis(40))
+                    Err(e)
+                        if matches!(
+                            e.kind(),
+                            std::io::ErrorKind::WouldBlock | std::io::ErrorKind::Interrupted
+                        ) =>
+                    {
+                        continue
                     }
                     Err(_) => break,
                 }
@@ -76,15 +80,19 @@ pub fn listen<D: BlockDevice + 'static>(device: &Arc<D>, socket: &Path) -> Resul
         .map_err(|e| e.to_string())?;
     Ok(())
 }
-pub fn serve<D: BlockDevice>(d: &D, s: &mut UnixStream) -> Result<()> {
+pub fn serve<D: BlockDevice>(d: &D, s: &mut UnixStream, rootless: bool) -> Result<()> {
     let io = |e: std::io::Error| e.to_string();
-    s.write_all(b"MSL05R01").map_err(io)?;
-    s.write_all(&d.capacity().to_be_bytes()).map_err(io)?;
-    s.write_all(&d.sector().to_be_bytes()).map_err(io)?;
-    let caps = (d.virgin() as u32)
-        | if d.discard_supported() { 2 } else { 0 }
-        | if d.rotational() { 0 } else { 4 };
-    s.write_all(&caps.to_be_bytes()).map_err(io)?;
+    if rootless {
+        greeting(s, d.capacity(), d.discard_supported())?;
+    } else {
+        s.write_all(b"MSL05R01").map_err(io)?;
+        s.write_all(&d.capacity().to_be_bytes()).map_err(io)?;
+        s.write_all(&d.sector().to_be_bytes()).map_err(io)?;
+        let caps = (d.virgin() as u32)
+            | if d.discard_supported() { 2 } else { 0 }
+            | if d.rotational() { 0 } else { 4 };
+        s.write_all(&caps.to_be_bytes()).map_err(io)?;
+    }
     loop {
         let mut h = [0u8; 28];
         match s.read_exact(&mut h) {
@@ -132,4 +140,88 @@ pub fn serve<D: BlockDevice>(d: &D, s: &mut UnixStream) -> Result<()> {
             }
         }
     }
+}
+// One accept loop per disk serializes ownership across Native and Rootless.
+// poll wakes immediately for either client, including on idle projects.
+pub(crate) struct Ports {
+    native: UnixListener,
+    public: UnixListener,
+    path: PathBuf,
+}
+
+impl Ports {
+    pub fn bind(native: UnixListener, socket: &Path) -> Result<Self> {
+        let path = socket.with_extension("nbd");
+        let public = UnixListener::bind(&path).map_err(|e| e.to_string())?;
+        let ports = Self {
+            native,
+            public,
+            path,
+        };
+        std::fs::set_permissions(&ports.path, std::fs::Permissions::from_mode(0o600))
+            .map_err(|e| e.to_string())?;
+        for listener in [&ports.native, &ports.public] {
+            listener.set_nonblocking(true).map_err(|e| e.to_string())?;
+        }
+        Ok(ports)
+    }
+
+    pub fn accept(&self) -> std::io::Result<(UnixStream, bool)> {
+        use std::os::fd::AsRawFd;
+        let mut fds = [&self.native, &self.public].map(|s| libc::pollfd {
+            fd: s.as_raw_fd(),
+            events: libc::POLLIN,
+            revents: 0,
+        });
+        // SAFETY: both descriptors and the writable array live across poll.
+        let n = unsafe { libc::poll(fds.as_mut_ptr(), fds.len() as _, 250) };
+        if n < 0 {
+            return Err(std::io::Error::last_os_error());
+        }
+        if n == 0 {
+            return Err(std::io::ErrorKind::WouldBlock.into());
+        }
+        let rootless = fds[1].revents & libc::POLLIN != 0;
+        let listener = if rootless { &self.public } else { &self.native };
+        let (stream, _) = listener.accept()?;
+        if rootless {
+            let mut peer = libc::ucred {
+                pid: 0,
+                uid: 0,
+                gid: 0,
+            };
+            let mut len = std::mem::size_of_val(&peer) as libc::socklen_t;
+            // SAFETY: peer and len are live writable buffers of the indicated size.
+            let authorized = unsafe {
+                libc::getsockopt(
+                    stream.as_raw_fd(),
+                    libc::SOL_SOCKET,
+                    libc::SO_PEERCRED,
+                    (&mut peer as *mut libc::ucred).cast(),
+                    &mut len,
+                ) == 0
+                    && peer.uid == libc::geteuid()
+            };
+            if !authorized {
+                return Err(std::io::ErrorKind::WouldBlock.into());
+            }
+        }
+        Ok((stream, rootless))
+    }
+}
+impl Drop for Ports {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.path);
+    }
+}
+
+// NBD oldstyle, single unnamed export. Advertise FLUSH but never FUA.
+pub(crate) fn greeting(s: &mut UnixStream, size: u64, trim: bool) -> Result<()> {
+    let mut hello = [0u8; 152];
+    hello[..8].copy_from_slice(b"NBDMAGIC");
+    hello[8..16].copy_from_slice(&0x420281861253u64.to_be_bytes());
+    hello[16..24].copy_from_slice(&size.to_be_bytes());
+    let flags = 1u32 | 4 | if trim { 32 } else { 0 };
+    hello[24..28].copy_from_slice(&flags.to_be_bytes());
+    s.write_all(&hello).map_err(|e| e.to_string())
 }

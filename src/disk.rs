@@ -237,7 +237,7 @@ impl Disk {
                 }
             })
             .map_err(|e| format!("Не удалось создать поток HDD {id}: {e}"))?;
-        listener.set_nonblocking(true).map_err(err)?;
+        let listener = crate::block::Ports::bind(listener, &d.socket)?;
         let weak = Arc::downgrade(&d);
         thread::Builder::new()
             .name(format!("msl05-nbd-{id}"))
@@ -247,18 +247,23 @@ impl Disk {
                     break;
                 }
                 match listener.accept() {
-                    Ok((mut stream, _)) => {
+                    Ok((mut stream, rootless)) => {
                         let Some(d) = weak.upgrade() else { break };
                         d.state.lock().unwrap().connected = true;
-                        let result = d.serve(&mut stream);
+                        let result = d.serve(&mut stream, rootless);
                         let mut s = d.state.lock().unwrap();
                         s.connected = false;
                         if let Err(e) = result {
                             s.error = e
                         }
                     }
-                    Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => {
-                        thread::sleep(Duration::from_millis(100))
+                    Err(e)
+                        if matches!(
+                            e.kind(),
+                            std::io::ErrorKind::WouldBlock | std::io::ErrorKind::Interrupted
+                        ) =>
+                    {
+                        continue
                     }
                     Err(_) => break,
                 }
@@ -740,23 +745,27 @@ impl Disk {
         }
         Ok(result)
     }
-    fn serve(&self, stream: &mut UnixStream) -> Result<(), String> {
+    fn serve(&self, stream: &mut UnixStream, rootless: bool) -> Result<(), String> {
         let c = self.state.lock().unwrap().config.clone();
-        stream.write_all(b"MSL05R01").map_err(err)?;
-        stream.write_all(&c.capacity.to_be_bytes()).map_err(err)?;
-        stream
-            .write_all(&(c.sector as u32).to_be_bytes())
-            .map_err(err)?;
-        stream
-            .write_all(
-                &(if self.bits.lock().unwrap().iter().all(|b| *b == 0) {
-                    1u32
-                } else {
-                    0
-                })
-                .to_be_bytes(),
-            )
-            .map_err(err)?;
+        if rootless {
+            crate::block::greeting(stream, c.capacity, false)?;
+        } else {
+            stream.write_all(b"MSL05R01").map_err(err)?;
+            stream.write_all(&c.capacity.to_be_bytes()).map_err(err)?;
+            stream
+                .write_all(&(c.sector as u32).to_be_bytes())
+                .map_err(err)?;
+            stream
+                .write_all(
+                    &(if self.bits.lock().unwrap().iter().all(|b| *b == 0) {
+                        1u32
+                    } else {
+                        0
+                    })
+                    .to_be_bytes(),
+                )
+                .map_err(err)?;
+        }
         struct Pending {
             handle: [u8; 8],
             cmd: u32,
@@ -1125,6 +1134,7 @@ impl Disk {
 impl Drop for Disk {
     fn drop(&mut self) {
         let _ = std::fs::remove_file(&self.socket);
+        let _ = std::fs::remove_file(self.socket.with_extension("nbd"));
     }
 }
 
