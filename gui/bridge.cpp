@@ -445,6 +445,8 @@ Bridge::~Bridge() {
     proc->closeWriteChannel();
     proc->waitForFinished(2000);
   }
+  if (m_hasProject)
+    call({{"cmd", "close"}});
 }
 void Bridge::setFilesystemMap(bool enabled) {
   m_fsMode = enabled;
@@ -535,4 +537,12 @@ void Bridge::requestSsdGrid(int id,qulonglong first,int count){
 void Bridge::configureSsd(int id,QVariantMap config){
  if(m_busy)return;m_busy=true;m_systemMessage="Применение настроек SSD между командами…";emit statusChanged();QPointer<Bridge> self(this);
  QThreadPool::globalInstance()->start(QRunnable::create([self,id,config]{auto out=call({{"cmd","ssd_configure"},{"id",id},{"config",QJsonObject::fromVariantMap(config)}});QMetaObject::invokeMethod(QCoreApplication::instance(),[self,out]{if(!self)return;self->m_busy=false;if(!out["ok"].toBool())self->fail(out["error"].toString());self->refresh();emit self->statusChanged();emit self->ssdConfigured(out["ok"].toBool());},Qt::QueuedConnection);}));
+}
+
+QString Bridge::rootlessUri(QString socket) const {
+  if (!socket.endsWith(".sock"))
+    return {};
+  socket.chop(5);
+  return "nbd+unix:///?socket=" +
+         QString::fromLatin1(QUrl::toPercentEncoding(socket + ".nbd", "/"));
 }

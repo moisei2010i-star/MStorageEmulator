@@ -7,6 +7,54 @@ import MechanicalLab 1.0
 
 ApplicationWindow {
  id: win
+ function showRootless() {
+  exportDisk.currentIndex = 0
+  rootlessDialog.open()
+ }
+ Dialog {
+  id: rootlessDialog
+  parent: Overlay.overlay
+  anchors.centerIn: parent
+  width: Math.min(640, parent.width - 32)
+  modal: true
+  title: "Rootless · NBD"
+  standardButtons: Dialog.Close
+  contentItem: ColumnLayout {
+   spacing: 12
+   Label {
+    Layout.fillWidth: true
+    wrapMode: Text.Wrap
+    text: qsTranslate("MStorage", "Один клиент на диск. Скопируйте адрес для QEMU. Перед закрытием проекта завершите работу клиента.")
+   }
+   ComboBox {
+    id: exportDisk
+    Layout.fillWidth: true
+    model: win.disks.length
+    displayText: (lab.state.kind === "ssd" ? "SSD " : "HDD ") + (currentIndex + 1)
+    delegate: ItemDelegate { required property int index; text: String(index + 1); width: exportDisk.width }
+   }
+   Label {
+    Layout.fillWidth: true
+    visible: !!win.manifest.raid
+    color: "#ffbd78"
+    wrapMode: Text.Wrap
+    text: qsTranslate("MStorage", "Это отдельный участник RAID. Запись вне массива может повредить данные.")
+   }
+   RowLayout {
+    TextField {
+     id: exportUri
+     Layout.fillWidth: true
+     readOnly: true
+     selectByMouse: true
+     text: lab.rootlessUri((win.disks[exportDisk.currentIndex] || {}).socket || "")
+    }
+    Button {
+     text: qsTranslate("MStorage", "Копировать")
+     onClicked: { exportUri.selectAll(); exportUri.copy() }
+    }
+   }
+  }
+ }
  function confirmProjectDeletion(path) {
   deleteDialog.targetPath=path
   deleteDialog.open()
@@ -176,11 +224,12 @@ ApplicationWindow {
     Button{text:qsTranslate("MStorage", "Монитор ↗");visible:opened;onClicked:showMonitor()}
     Button{text:qsTranslate("MStorage", "Внести дефекты…");visible:opened;enabled:!lab.busy;onClicked:faultDialog.open()}
     Button{text:qsTranslate("MStorage", "Настроить HDD");visible:opened;onClicked:settings.open()}
-    Button{text:qsTranslate("MStorage", "Подключить диск");visible:opened&&!lab.mountPath&&!attached();enabled:!lab.busy;onClicked:connectDialog.open()}
-    Button{text:qsTranslate("MStorage", "Монтировать FS");visible:opened&&attached()&&!lab.mountPath;enabled:!lab.busy;onClicked:lab.mountFilesystems()}
-    Button{text:qsTranslate("MStorage", "Разметить в KDE");visible:opened&&attached();enabled:!lab.busy;onClicked:lab.openPartitionManager()}
+    Button{text:"Rootless · NBD";visible:opened&&!lab.storage.devices;enabled:!lab.busy;onClicked:win.showRootless()}
+    Button{text:"Native · Linux";visible:opened&&!lab.mountPath&&!attached();enabled:!lab.busy;onClicked:connectDialog.open()}
+    Button{text:qsTranslate("MStorage", "Монтировать FS");visible:opened&&!!lab.storage.devices&&attached()&&!lab.mountPath;enabled:!lab.busy;onClicked:lab.mountFilesystems()}
+    Button{text:qsTranslate("MStorage", "Разметить в KDE");visible:opened&&!!lab.storage.devices&&attached();enabled:!lab.busy;onClicked:lab.openPartitionManager()}
     Button{text:"Dolphin ↗";visible:!!lab.mountPath;onClicked:lab.openFolder()}
-    Button{text:qsTranslate("MStorage", "Безопасно отключить");visible:!!lab.mountPath||attached();enabled:!lab.busy;onClicked:lab.disconnectDevices()}
+    Button{text:qsTranslate("MStorage", "Безопасно отключить");visible:!!lab.mountPath||!!lab.storage.devices;enabled:!lab.busy;onClicked:lab.disconnectDevices()}
     }
    }
    Panel {visible:!opened;Layout.fillWidth:true;Layout.fillHeight:true

@@ -69,6 +69,7 @@ public:
     m_error.clear();
     emit errorChanged();
   }
+  Q_INVOKABLE QString rootlessUri(QString socket) const;
   Q_INVOKABLE bool canClose();
   Q_INVOKABLE void openProjectFolder(QString path);
   Q_INVOKABLE void deleteProject(QString path);

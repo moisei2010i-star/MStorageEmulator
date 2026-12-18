@@ -210,6 +210,10 @@ int main(int argc, char **argv) {
     QTimer::singleShot(300, engine.rootObjects().first(), [root = engine.rootObjects().first()] {
       QMetaObject::invokeMethod(root, "showMonitor");
     });
+  if (args.contains("--rootless"))
+    QTimer::singleShot(300, engine.rootObjects().first(), [root = engine.rootObjects().first()] {
+      QMetaObject::invokeMethod(root, "showRootless");
+    });
   int shot = args.indexOf("--screenshot");
   int allocationReport = args.indexOf("--allocation-report");
   if (allocationReport >= 0 && allocationReport + 1 < args.size()) {

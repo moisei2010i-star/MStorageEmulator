@@ -141,11 +141,12 @@ if(r._id!==selected||Number(r._first)!==first||r._pages!==pageMode||r._count!==m
    Layout.fillWidth:true;Layout.fillHeight:true;spacing:6
    Label{visible:!root.mapExpanded;text:drives.length?(lab.state.manifest.name||qsTranslate("MStorage", "SSD-проект")):qsTranslate("MStorage", "Эмуляция SSD");color:"#e3edf7";font.pixelSize:24}
    Flow{visible:!root.mapExpanded;Layout.fillWidth:true;Layout.preferredHeight:childrenRect.height;spacing:8
-    Button{text:qsTranslate("MStorage", "Подключить к Linux");enabled:drives.length>0&&!lab.busy&&!disk.connected;onClicked:connectDialog.open()}
-    Button{text:qsTranslate("MStorage", "Монтировать FS");enabled:!!disk.connected&&!lab.mountPath&&!lab.busy;onClicked:lab.mountFilesystems()}
+    Button{text:"Rootless · NBD";enabled:drives.length>0&&!lab.busy&&!lab.storage.devices;onClicked:win.showRootless()}
+    Button{text:"Native · Linux";enabled:drives.length>0&&!lab.busy&&!win.attached();onClicked:connectDialog.open()}
+    Button{text:qsTranslate("MStorage", "Монтировать FS");enabled:!!lab.storage.devices&&!lab.mountPath&&!lab.busy;onClicked:lab.mountFilesystems()}
     Button{text:"Dolphin ↗";enabled:!!lab.mountPath;onClicked:lab.openFolder()}
-    Button{text:qsTranslate("MStorage", "Разметить в KDE");enabled:!!disk.connected&&!lab.busy;onClicked:lab.openPartitionManager()}
-    Button{text:qsTranslate("MStorage", "Безопасно отключить");enabled:!!disk.connected&&!lab.busy;onClicked:lab.disconnectDevices()}
+    Button{text:qsTranslate("MStorage", "Разметить в KDE");enabled:!!lab.storage.devices&&!lab.busy;onClicked:lab.openPartitionManager()}
+    Button{text:qsTranslate("MStorage", "Безопасно отключить");enabled:!!lab.storage.devices&&!lab.busy;onClicked:lab.disconnectDevices()}
     Button{text:qsTranslate("MStorage", "Закрыть проект");enabled:drives.length>0&&!lab.busy;onClicked:lab.closeProject()}
    }
    Caption{visible:!root.mapExpanded;text:lab.busy?win.localized(lab.systemMessage):lab.mountPath?qsTranslate("MStorage", "Смонтировано: ")+lab.mountPath:drives.length?win.localized(disk.transport):qsTranslate("MStorage", "Создайте новый SSD. Старые проекты 0.1 здесь не открываются на запись.");Layout.fillWidth:true}

@@ -1,5 +1,8 @@
 {
   "strings": {
+    "Копировать": "Copy",
+    "Это отдельный участник RAID. Запись вне массива может повредить данные.": "This is one RAID member. Writing outside the array can corrupt data.",
+    "Один клиент на диск. Скопируйте адрес для QEMU. Перед закрытием проекта завершите работу клиента.": "One client per disk. Copy the address for QEMU. Exit the client before closing the project.",
     "\nЗапись: write-through\nNBD: ": "\nRecording: write-through NBD: ",
     "\nОборот ": "\nTurnover ",
     "\nПеремещение через рабочую зону + стабилизация: ": "\nMoving through the work area + stabilization: ",
