@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1-alpha.1
+
+- Added rotating local diagnostics for the GUI, engine, NBD and Native helper.
+- Добавлен локальный журнал с ротацией для интерфейса, движка, NBD и системного помощника.
+
 
 ## 0.6.0-alpha.1
 

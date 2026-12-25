@@ -20,6 +20,12 @@ geometry, timing and workload affect its behavior.
 
 [Перейти к русской версии](#русский)
 
+### Diagnostic log
+
+The GUI automatically records startup, Qt error categories, project commands, NBD connections, active I/O totals and helper exit codes in `~/.local/state/MStorageEmulator/logs/session.log`. If set, an absolute `XDG_STATE_HOME` replaces `~/.local/state`. Timestamps are Unix milliseconds. The previous file is `session.log.1` (2 MiB per file). Review logs before sharing. Raw messages stay out of the file. Logging is best effort, so early crashes and concurrent sessions can leave gaps.
+
+[Russian guide](README.ru.md)
+
 ### Rootless HDD and SSD
 
 Open a project and select **Rootless · NBD**. Pick a disk and copy its address.
@@ -184,6 +190,10 @@ MStorageEmulator — приложение для Linux, с которым мож
 виртуальных жёстких дисков (HDD) и твердотельных накопителей (SSD). Создайте
 накопитель из пресета или задайте параметры вручную и посмотрите, как
 геометрия, задержки и нагрузка влияют на его поведение.
+
+### Журнал диагностики
+
+Приложение автоматически записывает запуск, категории ошибок Qt, команды проекта, подключения NBD, суммарную активность дисков и коды выхода помощника в `~/.local/state/MStorageEmulator/logs/session.log`. Если задан абсолютный путь `XDG_STATE_HOME`, он заменяет `~/.local/state`. Время указано в миллисекундах Unix. Предыдущий файл — `session.log.1` (по 2 МиБ на файл). Перед отправкой просмотрите журнал. Исходные тексты сообщений в файл не попадают. При раннем сбое или одновременной работе нескольких экземпляров возможны пропуски.
 
 ### HDD и SSD без root
 
