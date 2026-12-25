@@ -5,6 +5,7 @@ trap 'rm -rf -- "$tmp"' EXIT
 cp "$1" "$tmp/Test image.AppImage"
 cd "$tmp"
 export HOME=$tmp XDG_CONFIG_HOME=$tmp/config XDG_DATA_HOME=$tmp/data XDG_CACHE_HOME=$tmp/cache
+export XDG_STATE_HOME=$tmp/state
 export QT_QPA_PLATFORM=${QT_QPA_PLATFORM:-wayland}
 for check in language ssd-grid ssd; do
     "./Test image.AppImage" "--$check-check"
@@ -20,3 +21,13 @@ cat > hdd.json <<JSON
 JSON
 "./Test image.AppImage" --create-project hdd.json --smoke
 "./Test image.AppImage" --project "$tmp/hdd" --language en --ui-check
+log=$XDG_STATE_HOME/MStorageEmulator/logs/session.log
+grep -q 'engine create ok' "$log"
+grep -q 'engine open ok' "$log"
+grep -q 'session end' "$log"
+[[ $(stat -c %a "$log") == 600 ]]
+if grep -Fq -e "$tmp" -e 'Disposable HDD' "$log"; then
+    echo "Unexpected project information in diagnostic log" >&2
+    exit 1
+fi
+echo 'PASS: private session log, project creation and reopen, no test path or name'

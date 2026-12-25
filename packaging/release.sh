@@ -6,7 +6,7 @@ usage() {
 Usage: packaging/release.sh check vVERSION
        packaging/release.sh prepare vVERSION
        packaging/release.sh preflight vVERSION OWNER/REPO
-       packaging/release.sh draft vVERSION OWNER/REPO BILINGUAL_NOTES.md
+       packaging/release.sh draft vVERSION OWNER/REPO RELEASE_NOTES.md
        packaging/release.sh publish vVERSION OWNER/REPO CLEAN_TEST_REPORT.md
 HELP
 }
@@ -165,8 +165,8 @@ verify_draft() {
 
 if [[ $action == draft ]]; then
     notes=$4
-    [[ -s $notes ]] && grep -Fxq '## English' "$notes" && grep -Fxq '## Русский' "$notes" ||
-        fail "Provide completed release notes with English and Russian headings."
+    [[ -s $notes ]] && grep -Fxq '## Русский' "$notes" ||
+        fail "Provide completed release notes with a Russian heading."
     if grep -Eq '<(VERSION|PREVIOUS_TAG|features|подтверждённые)' "$notes"; then
         fail "Replace the remaining release-note placeholders."
     fi
