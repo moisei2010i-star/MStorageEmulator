@@ -19,6 +19,7 @@ inline QString failureKind(const QString &message) {
     return "missing_file";
   if (text.contains("busy") || text.contains("занят"))
     return "busy";
+  if (text.contains("sun_len")) return "socket_path_too_long";
   if (text.contains("nbd")) return "nbd";
   if (text.contains("project.json")) return "project_metadata";
   if (text.contains("qml")) return "qml";

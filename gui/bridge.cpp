@@ -26,7 +26,9 @@ QJsonObject Bridge::call(QJsonObject v) {
   auto cmd = v["cmd"].toString();
   if (!cmd.contains(QRegularExpression("^[a-z_]{1,40}$"))) cmd = "unknown";
   const bool trace = cmd != "snapshot" && cmd != "ssd_grid" && cmd != "ssd_map" &&
-                     cmd != "validate" && cmd != "virgin";
+                     cmd != "validate" && cmd != "virgin" && cmd != "heat" &&
+                     cmd != "map" && cmd != "hover" && cmd != "limits" &&
+                     cmd != "health_map" && cmd != "sector_window";
   QElapsedTimer elapsed;
   elapsed.start();
   if (trace) diagnostic("engine begin " + cmd);
