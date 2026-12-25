@@ -1,3 +1,4 @@
+#include "diagnostics.h"
 #include "bridge.h"
 #include "language.h"
 #include "platter.h"
@@ -21,8 +22,15 @@
 #include <thread>
 #include <unistd.h>
 int main(int argc, char **argv) {
+  diagnostic(QString("startup Qt=") + QString::fromLatin1(qVersion()));
+  struct Session {
+    ~Session() { diagnostic("session end"); }
+  } session;
   qInstallMessageHandler(
-      [](QtMsgType, const QMessageLogContext &, const QString &s) {
+      [](QtMsgType type, const QMessageLogContext &context, const QString &s) {
+        const auto level = type == QtFatalMsg ? "fatal" : type == QtCriticalMsg ? "critical" :
+                           type == QtWarningMsg ? "warning" : type == QtInfoMsg ? "info" : "debug";
+        diagnostic(QString("qt %1 category=%2 line=%3").arg(level, failureKind(s)).arg(context.line));
         fprintf(stderr, "%s\n", s.toUtf8().constData());
       });
   QGuiApplication app(argc, argv);
@@ -30,8 +38,10 @@ int main(int argc, char **argv) {
   app.setApplicationName("Mechanical Storage Lab 0.5");
   app.setOrganizationName("MechanicalStorageLab05");
   app.setApplicationDisplayName("MStorageEmulator");
-  app.setApplicationVersion("0.6.0-alpha.1");
+  app.setApplicationVersion("0.6.1-alpha.1");
+  diagnostic("version=" + app.applicationVersion());
   app.setDesktopFileName("MStorageEmulator");
+  diagnostic("platform=" + app.platformName() + " kernel=" + QSysInfo::kernelVersion());
   QQuickStyle::setStyle("Basic");
   qmlRegisterType<SectorView>("MechanicalLab", 1, 0, "SectorView");
   qmlRegisterType<LiveState>("MechanicalLab", 1, 0, "LiveState");
@@ -60,6 +70,7 @@ int main(int argc, char **argv) {
   engine.load(QUrl("qrc:/gui/Main.qml"));
   if (engine.rootObjects().isEmpty())
     return 1;
+  diagnostic("main window ready");
   QStringList args = app.arguments();
   if (args.contains("--language-check")) {
     auto root = engine.rootObjects().first();

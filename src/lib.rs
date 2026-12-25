@@ -1,3 +1,4 @@
+mod diagnostics;
 pub mod block;
 mod disk;
 pub mod ext4;

@@ -1,3 +1,4 @@
+#include "diagnostics.h"
 #include "bridge.h"
 #include <QCoreApplication>
 #include <QDateTime>
@@ -22,10 +23,22 @@ char *msl_command(const char *);
 void msl_free(char *);
 }
 QJsonObject Bridge::call(QJsonObject v) {
+  auto cmd = v["cmd"].toString();
+  if (!cmd.contains(QRegularExpression("^[a-z_]{1,40}$"))) cmd = "unknown";
+  const bool trace = cmd != "snapshot" && cmd != "ssd_grid" && cmd != "ssd_map" &&
+                     cmd != "validate" && cmd != "virgin";
+  QElapsedTimer elapsed;
+  elapsed.start();
+  if (trace) diagnostic("engine begin " + cmd);
   auto bytes = QJsonDocument(v).toJson(QJsonDocument::Compact);
   char *s = msl_command(bytes.constData());
   auto out = QJsonDocument::fromJson(s).object();
   msl_free(s);
+  if (trace || !out["ok"].toBool()) {
+    const auto status = out["ok"].toBool() ? QString("ok") :
+        "failed reason=" + failureKind(out["error"].toString());
+    diagnostic(QString("engine %1 %2 ms=%3").arg(cmd, status).arg(elapsed.elapsed()));
+  }
   return out;
 }
 Bridge::Bridge(QObject *p) : QObject(p) {
@@ -61,6 +74,7 @@ Bridge::Bridge(QObject *p) : QObject(p) {
 void Bridge::fail(QString s) {
   if (!s.contains(QRegularExpression("[А-Яа-яЁё]")))
     s = "Операция не выполнена. Подробности системы: " + s;
+  diagnostic("gui error reason=" + failureKind(s));
   m_error = s;
   emit errorChanged();
 }
@@ -188,9 +202,11 @@ bool Bridge::createProject(QString path, QString name, int count, bool raid,
 void Bridge::helper(QString cmd, QJsonObject input) {
   if (m_busy)
     return;
+  diagnostic("native requested " + cmd);
   if (!m_process && cmd == "connect" &&
       (QStandardPaths::findExecutable("pkexec").isEmpty() ||
        !QFileInfo("/usr/bin/modprobe").isExecutable())) {
+    diagnostic("native missing pkexec or modprobe");
     fail("NBD requires pkexec and /usr/bin/modprobe. Local emulation remains available.\n"
          "Для NBD нужны pkexec и /usr/bin/modprobe. Локальная эмуляция доступна.");
     return;
@@ -206,6 +222,7 @@ void Bridge::helper(QString cmd, QJsonObject input) {
     m_process = proc;
     connect(proc, &QProcess::errorOccurred, this,
             [this, proc](QProcess::ProcessError e) {
+              diagnostic(QString("pkexec process error=%1").arg(int(e)));
               fail("Не удалось запустить системный помощник");
               m_busy = false;
               if (e == QProcess::FailedToStart) {
@@ -225,6 +242,7 @@ void Bridge::helper(QString cmd, QJsonObject input) {
           emit statusChanged();
           continue;
         }
+        diagnostic("native " + m_pending + (result["ok"].toBool() ? " ok" : " failed"));
         if (!result["ok"].toBool())
           fail(result["error"].toString("Ошибка системного помощника"));
         else if (m_pending == "connect" || m_pending == "mount") {
@@ -255,7 +273,10 @@ void Bridge::helper(QString cmd, QJsonObject input) {
       }
     });
     connect(proc, qOverload<int, QProcess::ExitStatus>(&QProcess::finished),
-            this, [this, proc](int code, QProcess::ExitStatus) {
+            this, [this, proc](int code, QProcess::ExitStatus status) {
+              diagnostic(QString("pkexec exit=%1 status=%2").arg(code).arg(
+                  status == QProcess::CrashExit ? "crashed" : code == 126 ? "cancelled" :
+                  code == 127 ? "authorization_or_execution_failed" : "exited"));
               if (code != 0 || m_busy)
                 fail(QString::fromUtf8(proc->readAllStandardError()).trimmed() +
                      "\nСистемный помощник завершён.");
@@ -394,6 +415,10 @@ void Bridge::sample() {
   m_history.append(QVariantMap{{"read", double(read >= m_read ? read - m_read : 0) / secs},
                                {"write", double(write >= m_write ? write - m_write : 0) / secs},
                                {"iops", double(ops >= m_ops ? ops - m_ops : 0) / secs}});
+  if (ops > m_ops)
+    diagnostic(QString("io drives=%1 ops=%2 read_bytes=%3 written_bytes=%4")
+                   .arg(disks.size()).arg(ops - m_ops).arg(read >= m_read ? read - m_read : 0)
+                   .arg(write >= m_write ? write - m_write : 0));
   m_read = read;
   m_write = write;
   m_ops = ops;
@@ -437,6 +462,7 @@ void Bridge::deleteProject(QString path) {
     fail("Не удалось переместить проект в корзину");
     return;
   }
+  diagnostic("project moved to trash");
   forgetProject(path);
 }
 Bridge::~Bridge() {

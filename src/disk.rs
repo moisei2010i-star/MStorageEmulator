@@ -272,7 +272,17 @@ impl Disk {
                     Ok((mut stream, rootless)) => {
                         let Some(d) = weak.upgrade() else { break };
                         d.state.lock().unwrap().connected = true;
+                        crate::diagnostics::log(if rootless {
+                            "hdd rootless connected"
+                        } else {
+                            "hdd native connected"
+                        });
                         let result = d.serve(&mut stream, rootless);
+                        crate::diagnostics::log(if result.is_ok() {
+                            "hdd disconnected"
+                        } else {
+                            "hdd transport error"
+                        });
                         let mut s = d.state.lock().unwrap();
                         s.connected = false;
                         if let Err(e) = result {
@@ -810,6 +820,9 @@ impl Disk {
                             .result
                             .recv()
                             .unwrap_or_else(|_| Err("Головка остановлена без ответа".into()));
+                        if result.is_err() {
+                            crate::diagnostics::log(&format!("hdd EIO cmd={}", p.cmd));
+                        }
                         let mut header = [0u8; 16];
                         header[..4].copy_from_slice(&0x67446698u32.to_be_bytes());
                         header[4..8].copy_from_slice(

@@ -59,8 +59,20 @@ pub fn listen<D: BlockDevice + 'static>(device: &Arc<D>, socket: &Path) -> Resul
                     Ok((mut stream, rootless)) => {
                         if let Some(d) = weak.upgrade() {
                             d.set_connected(true);
-                            let _ = serve(&*d, &mut stream, rootless);
-                            let _ = d.execute(3, 0, 0, None);
+                            crate::diagnostics::log(if rootless {
+                                "ssd rootless connected"
+                            } else {
+                                "ssd native connected"
+                            });
+                            let result = serve(&*d, &mut stream, rootless);
+                            crate::diagnostics::log(if result.is_ok() {
+                                "ssd disconnected"
+                            } else {
+                                "ssd transport error"
+                            });
+                            if d.execute(3, 0, 0, None).is_err() {
+                                crate::diagnostics::log("ssd flush failed");
+                            }
                             d.set_connected(false);
                         }
                     }
@@ -131,6 +143,9 @@ pub fn serve<D: BlockDevice>(d: &D, s: &mut UnixStream, rootless: bool) -> Resul
             Err(e) if e.starts_with("ENOSPC") => libc::ENOSPC,
             Err(_) => libc::EIO,
         };
+        if errno != 0 {
+            crate::diagnostics::log(&format!("ssd cmd={cmd} errno={errno}"));
+        }
         s.write_all(&0x67446698u32.to_be_bytes()).map_err(io)?;
         s.write_all(&(errno as u32).to_be_bytes()).map_err(io)?;
         s.write_all(&h[8..16]).map_err(io)?;
